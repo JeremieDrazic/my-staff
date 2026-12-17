@@ -110,3 +110,62 @@ doubt and the implementer resolves it the way the writer leaned. Plus the clause
 Everything else the baseline did well was left out of the skill: identifying the decisions,
 writing `Done when`, excluding adjacent work, and checking that the job fixes the stated problem.
 If a later run fails one of those, that is when it earns a clause.
+
+## 2026-12-17 — the stopping rule held, and had no threshold
+
+**What happened.** `craft:builder-contract` was run against the invoice task it was written from.
+It stopped before writing anything, returned both readings with the figure each produces, named
+the inference behind the one it would have assumed, and listed the decisions it had taken alone.
+It ran the existing suite first and quoted the green result. The clause worked.
+
+Its report then named six places where the contract was imprecise. The important one: "would two
+reasonable readings produce different output?" has no threshold, so read literally it condemns
+every brief — some unstated edge case always exists. The counterweight against escalating
+everything existed only in the checklist, which a builder may never open.
+
+**Why nothing caught it.** The rule was written from a baseline that failed by guessing. Nothing
+had yet tested it from the other side, where a builder applies it too widely and hands the task
+back as a list of questions.
+
+**What came out of it.** The threshold is now in the skill itself: the fork must sit on an input
+the task plainly includes, and escalating everything is named as the same failure inverted. Plus
+the smaller ones — a brief that is merely thin is as blocked as one with the question printed in
+it, `Blocked` replaces the report rather than accompanying it, it may carry as much context as the
+answerer needs to answer without opening the repository, and running the gates before stopping is
+welcome because a green baseline is what the next run is compared against.
+
+The contract also now says out loud that a nine-word task can come back as a question rather than
+as code, and that this is the right trade. The run reported that cost as a structural tension
+nothing in the skill acknowledged, and an unacknowledged cost is one a builder will quietly decide
+not to pay.
+
+## 2026-12-17 — the skill told the writer to settle a decision it also called a question
+
+**What happened.** `craft:delegate-a-task` was run against the request it was written from. It
+held: a question list, not a brief, with the state in the filename and an explicit line saying it
+must not be handed to an implementer. It found five decisions where the baseline found four, led
+with the scope question rather than the largest figure, computed every option in real cents against
+the repository's own `roundCents`, and named its 20 % default as an inference drawn from a currency
+formatter's locale.
+
+It then reported a contradiction inside the skill. The opening listed "settle rounding" among the
+things a capable agent decides for itself — while rounding per line, per rate group or once at the
+end gives three different figures, which makes it a question under the skill's own test. Two
+sentences, one real case, opposite instructions.
+
+**Why nothing caught it.** The opening was written to say what the skill does *not* teach, as a
+way of keeping it short. The list was assembled from what the baseline had done well, without
+checking each item against the test the skill itself sets three paragraphs later.
+
+**What came out of it.** Rounding came out of that list and into the skill as a named trap, with
+the general rule behind it: anything that looks like an implementation choice and moves a number is
+a question. Three other gaps closed the same day — a question list is still the deliverable when
+there is no one to send it to, declaring a decision is not asking a question so a `questions`
+document carries both, and one running case is used across every question so the answers stack.
+
+The run also asked for a reframing worth having. The skill treated withholding the brief as
+caution. The run pointed out that in this case the question list was *more* useful than the brief
+would have been, because listing what only the requester could decide is what surfaced that the
+customer-facing surface lives in another repository entirely. Withholding is not caution; it is
+the step that does the finding. Said that way, the discipline survives an impatient requester —
+which is the only time it matters.

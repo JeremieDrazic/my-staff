@@ -4,8 +4,10 @@ The one failure a good builder still commits. Everything here is about the gap b
 that changes the output and one that does not.
 
 - [ ] **P0** No decision that changes the output was taken without the brief settling it. The
-      test is whether two reasonable readings give different results — not whether the builder
-      felt confident.
+      test is whether two reasonable readings give different results **on an input the task plainly
+      includes** — not whether the builder felt confident, and not every unstated edge case.
+- [ ] **P0** A brief that is merely thin is treated like one with the question printed in it. What
+      matters is whether the decision was made, not whether the brief admits to not making it.
 - [ ] **P0** Where such a decision existed, the work stopped and returned the question. An
       ambiguity acknowledged *underneath* finished code is not a question; it reads as a caveat
       and gets skimmed.

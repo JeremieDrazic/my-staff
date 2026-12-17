@@ -15,7 +15,14 @@
       default derived from a locale, a filename or a neighbouring file is a guess about the
       business.
 - [ ] **P2** Questions that do **not** change the output were decided by the writer and declared,
-      not escalated. A question list that includes naming trains the requester to skim it.
+      not escalated. A question list that includes naming trains the requester to skim it. A
+      declaration is not a question: a `questions` document carries both.
+- [ ] **P1** One running case is used across every question, so the answers stack.
+- [ ] **P1** The question that decides whether the work solves the problem comes first, ahead of
+      the one with the largest number attached.
+- [ ] **P2** A question live only under one answer to another is marked conditional, not asked flat.
+- [ ] **P2** A decision the request already settled in the requester's own words is quoted and
+      declared, with what breaks if the reading is wrong — not re-asked.
 
 ## Anti-patterns
 

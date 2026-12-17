@@ -26,18 +26,32 @@ account of what you changed, what you decided, and what you left.
 
 ## Stop before you guess
 
-**The test: would two reasonable readings of the brief produce different output?**
+**The test: would two reasonable readings of the brief produce different output, on an input the
+task plainly includes?**
+
+Both halves matter. Read literally, the first half alone condemns every brief ever written: some
+unstated edge case always exists. The second half is the threshold — the fork has to sit on the
+ordinary path of the work, not in a corner the brief never implies. A flat discount on an invoice
+you are asked to total is on that path. A non-finite quantity is not.
 
 If yes, stop. Return the question and build nothing. Do not pick the likelier reading, and do not
 pick it while noting the ambiguity — a note under working code with a green suite is not read as a
 question, it is read as a caveat.
 
-If no — a name, a file location, an internal ordering — decide it, build, and declare the
-decision in the report.
+If no — the function's name, which file it goes in, the order of statements inside it — decide it,
+build, and declare the decision in the report.
+
+**Escalating everything is the same failure inverted.** A brief is never complete, and a builder
+that returns only questions has handed the task back. Ask about what changes the output; decide
+the rest and say what you decided.
 
 **A brief that still carries its own open questions is not a brief.** Return it, whatever
 defaults it recommends beside them: a default offered next to "needs an answer" is the writer's
 doubt, not a decision, and taking it makes the doubt yours. See `craft:delegate-a-task`.
+
+This applies the same way to a brief that is merely thin. What matters is whether the decision was
+made, not whether the brief admits to not making it — a nine-word task that leaves the fork
+unsettled is as blocked as a brief with the question printed in it.
 
 This is the clause the rest of the contract exists to protect. A builder that guesses produces
 tests that pin the guess, and a definition of done that certifies it. The work looks finished
@@ -52,8 +66,21 @@ When you stop, return:
 - If told to proceed without an answer, I would assume <A>, because <reason>.
 ```
 
+Add whatever context the answerer needs to answer **without opening the repository** — the field
+or the line that creates the fork, and what else you would have decided alone. Three lines of
+template are the floor, not the ceiling.
+
+`Blocked` replaces the report; a `Done · 0 files` line underneath it is noise. Running the gates
+before you stop is welcome, and worth a line: a baseline reading of a green suite is what the next
+run will be compared against.
+
 Then stop. One round-trip costs minutes. An assumption discovered in production costs the review
 that did not catch it, the test that pinned it, and the trust in both.
+
+**Yes, this means a nine-word task can come back as a question instead of as code**, and the person
+who asked will experience that as slow. It is the right trade anyway, and it is worth saying out
+loud rather than being apologetic about: the alternative is not faster, it is the same work plus a
+revision, and the revision happens after someone has already trusted the figure.
 
 ## The three modes
 

@@ -6,13 +6,18 @@ metadata:
     - delegation-brief
 ---
 
-A brief is finished when someone can execute it alone and produce the thing you wanted. The test
-is not whether it reads well. It is whether an implementer could follow it without guessing.
+A brief is finished when someone can execute it alone and produce the thing that was actually
+wanted — which is not always the thing that was asked for. Executability is the first test, not
+the whole one; the last section here is about the difference.
 
 Writing the instructions is the part that goes right. Given a request and a codebase, a capable
-agent will already name the function, fix the return shape, settle rounding, pick the error
-codes, list the test cases and write a section on what is out of scope. This skill is not about
-any of that.
+agent will already name the function, fix the return shape, pick the error codes, list the test
+cases and write a section on what is out of scope. This skill is not about any of that.
+
+One of those is a trap worth naming: **rounding is not a detail.** Rounding per line, per rate
+group or once at the end gives three different figures, so by the test below it is a question, not
+a decision to settle quietly. The same goes for anything else that looks like an implementation
+choice and moves a number.
 
 It is about the handoff, which is where delegation actually fails.
 
@@ -34,6 +39,18 @@ both:
 | `questions` | the decisions only the requester can make | the requester |
 | `ready` | every one of them answered, in the text | the implementer |
 
+**When you have no way to reach them** — which is the usual case for an agent — the question list
+is still the deliverable. Write it to a file whose name carries the state, say in its first lines
+that it must not be handed to an implementer, and stop there. A question list is not a stalling
+document: it is frequently more useful than the brief would have been, because the act of listing
+what only the requester can decide is what surfaces the problem nobody had noticed. Withholding the
+brief is not caution. It is the step that does the finding — worth remembering when the person
+asking is impatient, which is exactly when the discipline gets dropped.
+
+**Declaring a decision is not asking a question.** A `questions` document should also list what you
+settled yourself and on what basis; that is what stops the requester wondering, and it is not a
+second state sneaking in. What may never appear in a `ready` brief is an unanswered question.
+
 **A recommended default is not an answer.** Writing "NEEDS YOUR ANSWER — recommended default:
 after the discount" hands the implementer a reading and a warning at the same time, and the
 reading is the one it will take. Offer defaults in the question list, by all means: they turn a
@@ -54,6 +71,20 @@ way you leaned.
 Each question carries the **real consequence of each answer**, computed on a concrete case. "Tax
 before or after the discount?" is answerable only by someone who already knows the domain. "On a
 12,50 € invoice with 2,50 € off, is the tax 2,00 € or 2,50 €?" is answerable by anyone.
+
+Use **one running case** across every question, so the answers stack and the requester holds a
+single example in their head rather than five.
+
+Three more things the shape decides:
+
+- **Lead with the question that decides whether the work solves the problem**, not with the
+  largest number. Scope first, figures after.
+- **A question that only exists if another is answered a certain way** says so on its own line,
+  conditionally. A tree of questions is heavier than a list, so collapse it where you can and mark
+  it where you cannot.
+- **A decision the request already settled, in the requester's own words, is declared rather than
+  asked** — with its consequence if the reading is wrong. "Only show the amount before tax" settles
+  that stored amounts are tax-exclusive; quote them, and say what breaks if you have misread it.
 
 Name the inference when it is one. A default derived from a currency formatter is a guess about a
 business, and saying so is the difference between a default someone checks and a default someone
