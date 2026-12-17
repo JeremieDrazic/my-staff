@@ -37,3 +37,45 @@ agent does all three unaided, and the baseline proved it. What stayed is only wh
 two equally good reviews — the four-level scale, the verdict as the first line, the caps, and
 questions and unverified claims as named sections. Plus the rule that there is no style level,
 because every style finding in the baseline was a missing lint rule.
+
+## 2026-12-17 — a severity scale that graded on two axes
+
+**What happened.** `craft:reviewer-contract` was run for the first time on the planted diff. It
+worked: a verdict on the first line, every finding located, the false positive demoted to a
+`note` it says it would otherwise have skipped. Then it reported that the scale itself could not
+place three of its own findings. An audit write swallowed by `catch {}` is permanent data loss
+(blocking) and invisible (so not "visibly" a defect) — the table separated the two levels on
+reversibility *and* visibility at once, and an invisible-but-recoverable fault had no row.
+"No style level" excluded a missing `useEffect` dependency, which stops a feature working and
+which a linter merely happens to catch. And "risk — correct today" had no room for a bug that is
+wrong today but needs an unlucky sequence to show.
+
+**Why nothing caught it.** The scale was written from the baseline's failure — it invented its
+own levels — without being tested against findings that sit between the levels. The first run
+produced exactly those.
+
+**What came out of it.** One axis only: what shipping it costs. Likelihood and visibility moved
+into the finding's text, with silence named as an aggravating factor rather than a mitigating
+one. And the style rule was rewritten: the test is whether behaviour is wrong, never whether a
+tool could have said so first — a missing dependency is a `defect` *and* an absent lint rule.
+
+## 2026-12-17 — the builder guessed, and its own tests certified the guess
+
+**What happened.** A fresh agent was handed "add a function that gives the total of an invoice
+with VAT at 20%" on a repo whose invoices carry a flat discount. Nothing said whether VAT applies
+before or after the discount — the two readings differ by 40 cents on the fixture. It asked
+nothing, chose discount-first, wrote a test asserting that choice, and reported a green suite.
+
+Everything else it did well, unaided: it read the conventions file first, reused `subtotal`,
+`roundCents` and `AppError` rather than reimplementing them, touched nothing outside the task,
+and listed four things it had noticed and deliberately left alone. It also said, unprompted, that
+the test "confirms the code matches my reading, not that the reading is right".
+
+**Why nothing caught it.** A green definition of done reads as proof. Nothing distinguishes a
+test that pins agreed behaviour from one that pins an assumption the brief never settled.
+
+**What came out of it.** `craft:builder-contract`, and its single load-bearing clause: when two
+readings of the brief produce different output, stop and return the question. The clauses about
+reading conventions, reusing what exists and holding scope were dropped — the baseline did all
+three without being asked. Plus the rule that a test encoding an unsettled assumption is declared,
+never counted as proof.

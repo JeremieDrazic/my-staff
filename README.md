@@ -11,7 +11,7 @@ for you. This repository is both — a set of roles that do the work, and someth
 while doing it.
 
 <!-- staff:stats -->
-**2** skills · **0** roles · **2** checklists · **0** of 2 domains ready
+**3** skills · **0** roles · **3** checklists · **0** of 2 domains ready
 <!-- /staff:stats -->
 
 ## Install
@@ -52,7 +52,7 @@ lying about what it is.
 
 | Domain | What it covers | Skills | Roles | Status |
 | :- | :- | -: | -: | :- |
-| `craft` | The disciplines a change passes through whoever makes it: how work is delegated, how it is reviewed, how a decision is recorded, and how a review finding becomes a lint rule. | 1 | 0 | `draft` |
+| `craft` | The disciplines a change passes through whoever makes it: how work is delegated, how it is reviewed, how a decision is recorded, and how a review finding becomes a lint rule. | 2 | 0 | `draft` |
 <!-- /staff:domains -->
 
 ## Roles

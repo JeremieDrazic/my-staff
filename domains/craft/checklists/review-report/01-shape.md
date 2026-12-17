@@ -9,8 +9,11 @@ reports about the same change can be merged without being rewritten.
       comments` if there is anything at all, `clean` if there is nothing.
 - [ ] **P0** Severity uses the four levels of `craft:reviewer-contract` — blocking, defect, risk,
       note — and no others. An invented scale aggregates with nothing.
-- [ ] **P0** No style findings. Anything a linter, formatter or type checker decides is a missing
-      rule, routed to `craft:rule-to-lint`, not a line in the report.
+- [ ] **P0** Severity is graded on what shipping it costs, never on how obvious or how likely the
+      fault is. Likelihood belongs in the finding's text.
+- [ ] **P0** No style findings — formatting, naming and ordering preferences are a missing rule,
+      routed to `craft:rule-to-lint`. But a fault a linter would also catch is still reported when
+      behaviour is wrong: a missing effect dependency is a `defect` *and* an absent rule.
 - [ ] **P1** `Not verified` is present and names the tool that was not run, with the findings
       that depend on it. "I read it" and "I ran it" are different claims.
 - [ ] **P1** Questions to the author are their own section, each with the assumption made

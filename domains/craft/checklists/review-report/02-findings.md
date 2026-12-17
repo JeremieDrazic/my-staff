@@ -13,6 +13,11 @@ asking a question.
       snippet it is a design, and a design belongs in a question.
 - [ ] **P1** No finding asserts behaviour the reviewer did not verify without saying so. A guess
       presented as a fact costs the whole report its credibility once found.
+- [ ] **P1** A finding may hold `blocking` on an unverified assumption, provided the assumption is
+      named and the question that settles it is in `Questions for the author`. A severity lowered
+      because the code could not be run hides the thing most worth resolving.
+- [ ] **P2** A finding whose fix is a conversation leaves `Suggested fix` as `—` and appears under
+      `Questions for the author`, rather than carrying an invented fix.
 - [ ] **P1** Two findings with the same cause are one finding, with both locations.
 - [ ] **P2** A finding that is cheap to fix and a finding that is expensive to fix say which.
 

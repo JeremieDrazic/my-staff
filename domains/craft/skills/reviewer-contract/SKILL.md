@@ -37,19 +37,24 @@ takes its real findings with it.
 
 ## The severity scale
 
-Four levels, and they mean this:
+Four levels, graded on **one** axis: what shipping it costs. Never on how obvious it is, or how
+likely it is to fire — both of those belong in the finding's own text.
 
 | Level | What it means |
 | :- | :- |
-| **blocking** | shipping it causes harm that is hard to undo — data loss, an exposed credential, a security hole, a broken contract something else relies on |
-| **defect** | it will behave wrongly, visibly and recoverably |
-| **risk** | correct today, and fragile under a condition you can name |
+| **blocking** | shipping it causes harm a later fix cannot undo — data lost or corrupted, a credential exposed, a security hole, a record that should exist and will not. Silence makes this worse, not lesser: a fault nobody will notice is harder to undo, not easier |
+| **defect** | it behaves wrongly, and a later fix repairs it completely. A bug that needs an unlucky sequence to appear is still a defect; say how likely in the finding |
+| **risk** | correct for every input this change admits, and wrong after a change someone can name |
 | **note** | correct, and a future reader is likely to break it — say why it is right |
 
-**There is no style level.** Anything a linter, a formatter or the type checker can decide is not
-a finding: it is a missing rule, and it goes to `craft:rule-to-lint`. A rule outside the linter
-does not exist, and a reviewer who spends attention on what a machine should have caught trains
-the author to skim the whole report.
+**There is no style level.** A finding describes wrong behaviour or a real exposure. Formatting,
+naming and ordering preferences are not findings: they are a missing rule, routed to
+`craft:rule-to-lint`.
+
+**That a linter would have caught it is not a reason to drop it.** `react-hooks/exhaustive-deps`
+reports a missing dependency, and a missing dependency still stops the feature working: report it
+as a `defect`, and name the absent rule as well. The question is only ever whether behaviour is
+wrong — never whether some tool could have said so first.
 
 The `note` level is the one reviewers drop and should not. The pattern that looks wrong and is
 right gets "fixed" into a bug six months later by someone who did not know why it was like that.
@@ -78,7 +83,16 @@ Rules the shape carries:
 
 - **The verdict is the first line**, and it is one of those three words. `block` if any finding is
   blocking; `approve with comments` if there is anything else; `clean` if there is nothing.
-- **Every finding has a `path:line`.** A finding without one cannot be checked, and will not be.
+- **Every finding has a `path:line`**, or a line range where the fault spans one. A finding
+  without a location cannot be checked, and will not be.
+- **A finding may be `blocking` on an assumption you could not verify.** Name the assumption in
+  the finding, and put the question that settles it under `Questions for the author`. Downgrading
+  a severity because you could not run the code hides the thing most worth resolving.
+- **A finding whose fix is a conversation** leaves `Suggested fix` as `—` and appears under
+  `Questions for the author`. Inventing a fix for an open question is how a review becomes a
+  design.
+- **A protection this change removes is inside the scope**, even when the code it protected is
+  older than the change. The diff caused the exposure.
 - **Report every `blocking` and `defect`. Cap `risk` and `note` at three each**, highest first.
   Over the cap, the surplus is one line saying how many were dropped.
 - **If `blocking` plus `defect` passes ten, stop reviewing and say so.** A change that fails in

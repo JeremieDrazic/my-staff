@@ -42,8 +42,11 @@ reports about the same change can be merged without being rewritten.
       comments` if there is anything at all, `clean` if there is nothing.
 - [ ] **P0** Severity uses the four levels of `craft:reviewer-contract` — blocking, defect, risk,
       note — and no others. An invented scale aggregates with nothing.
-- [ ] **P0** No style findings. Anything a linter, formatter or type checker decides is a missing
-      rule, routed to `craft:rule-to-lint`, not a line in the report.
+- [ ] **P0** Severity is graded on what shipping it costs, never on how obvious or how likely the
+      fault is. Likelihood belongs in the finding's text.
+- [ ] **P0** No style findings — formatting, naming and ordering preferences are a missing rule,
+      routed to `craft:rule-to-lint`. But a fault a linter would also catch is still reported when
+      behaviour is wrong: a missing effect dependency is a `defect` *and* an absent rule.
 - [ ] **P1** `Not verified` is present and names the tool that was not run, with the findings
       that depend on it. "I read it" and "I ran it" are different claims.
 - [ ] **P1** Questions to the author are their own section, each with the assumption made
@@ -77,6 +80,11 @@ asking a question.
       snippet it is a design, and a design belongs in a question.
 - [ ] **P1** No finding asserts behaviour the reviewer did not verify without saying so. A guess
       presented as a fact costs the whole report its credibility once found.
+- [ ] **P1** A finding may hold `blocking` on an unverified assumption, provided the assumption is
+      named and the question that settles it is in `Questions for the author`. A severity lowered
+      because the code could not be run hides the thing most worth resolving.
+- [ ] **P2** A finding whose fix is a conversation leaves `Suggested fix` as `—` and appears under
+      `Questions for the author`, rather than carrying an invented fix.
 - [ ] **P1** Two findings with the same cause are one finding, with both locations.
 - [ ] **P2** A finding that is cheap to fix and a finding that is expensive to fix say which.
 
@@ -92,6 +100,8 @@ asking a question.
 
 - [ ] **P0** Nothing true before the change appears in the findings or affects the verdict. It
       goes under `Out of scope`, or it goes nowhere.
+- [ ] **P0** A protection the change *removes* is in scope, even when the code it protected is
+      older. The diff caused the exposure, so the diff owns it.
 - [ ] **P0** Code outside the diff was read where it was needed to judge the change, and the
       report says so when a finding depends on it. Read widely, report narrowly.
 - [ ] **P1** `Out of scope` findings are one line each, with a location, and no severity — they

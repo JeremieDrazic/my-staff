@@ -2,6 +2,8 @@
 
 - [ ] **P0** Nothing true before the change appears in the findings or affects the verdict. It
       goes under `Out of scope`, or it goes nowhere.
+- [ ] **P0** A protection the change *removes* is in scope, even when the code it protected is
+      older. The diff caused the exposure, so the diff owns it.
 - [ ] **P0** Code outside the diff was read where it was needed to judge the change, and the
       report says so when a finding depends on it. Read widely, report narrowly.
 - [ ] **P1** `Out of scope` findings are one line each, with a location, and no severity — they
