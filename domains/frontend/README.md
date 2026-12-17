@@ -17,6 +17,7 @@ claude plugin marketplace add jeremiedrazic/my-staff && claude plugin install fr
 
 | Skill | When to use it |
 | :- | :- |
+| [`build-react-component`](skills/build-react-component/SKILL.md) | Build or reshape a React component in a design system — find the exemplar to imitate, hold the system's vocabulary, and produce the stories, documentation and anatomy that make it finished. Use when a component is being added, changed or removed. Not for judging one, which is frontend:review-react-component; not for installing the rules that enforce any of this, which is frontend:adopt-component-rules. |
 | [`review-react-component`](skills/review-react-component/SKILL.md) | Review a React component against the house checklists — its props API and layers, accessibility past the obvious, behaviour under real data, presentation at every width, and the stories that prove it works. Use when a branch adds or changes a component, or when auditing one that already exists. Not for a whole-branch pass over many files, which is craft:review-pass; not for building or changing the component, which is frontend:build-react-component. |
 
 ## Checklists

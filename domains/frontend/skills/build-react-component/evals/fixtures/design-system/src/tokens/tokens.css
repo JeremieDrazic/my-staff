@@ -1,0 +1,10 @@
+:root {
+  --tone-neutral-bg: oklch(0.96 0.01 250);
+  --tone-neutral-fg: oklch(0.30 0.02 250);
+  --tone-warning-bg: oklch(0.95 0.08 85);
+  --tone-warning-fg: oklch(0.38 0.09 70);
+  --tone-danger-bg: oklch(0.95 0.06 25);
+  --tone-danger-fg: oklch(0.40 0.14 25);
+  --radius-md: 0.5rem;
+  --step: 0.25rem;
+}
