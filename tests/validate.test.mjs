@@ -171,3 +171,14 @@ test('a checklist too large to be loaded whole is refused', () => {
   assert.ok(errors(files).includes('checklist/over-budget'))
   assert.ok(!warnings(files).includes('checklist/large'), 'the error replaces the warning')
 })
+
+/** A checklist nothing declares is never loaded, so nothing it says applies. */
+test('a checklist no skill declares is reported', () => {
+  const found = warnings({
+    'domains/craft/domain.json': domainManifest('craft'),
+    'domains/craft/checklists/lonely/00-index.md': '# Lonely\n\n- [01-a.md](01-a.md)\n',
+    'domains/craft/checklists/lonely/01-a.md': '# A\n\nCriterion.\n',
+    'domains/craft/skills/do-a-thing/SKILL.md': skillFile('do-a-thing'),
+  })
+  assert.ok(found.includes('checklist/undeclared'))
+})

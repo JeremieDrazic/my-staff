@@ -57,6 +57,14 @@ export function validateRepo(repo) {
     for (const skill of domain.skills) validateSkill(domain, skill, schemas, add)
     for (const agent of domain.agents) validateAgent(domain, agent, schemas, add)
     for (const checklist of domain.checklists) validateChecklist(domain, checklist, add)
+
+    // A checklist no skill declares is never loaded, so nothing it says applies.
+    const declared = new Set(domain.skills.flatMap((skill) => skill.data?.metadata?.checklists ?? []))
+    for (const checklist of domain.checklists) {
+      if (!declared.has(checklist.name)) {
+        add('warn', 'checklist/undeclared', `domains/${domain.name}/checklists/${checklist.name}/`, 'No skill in this domain declares it, so no agent ever loads it. Declare it in a skill\'s `metadata.checklists`, or delete it.')
+      }
+    }
   }
   return findings
 }

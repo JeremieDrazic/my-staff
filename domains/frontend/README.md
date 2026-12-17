@@ -13,6 +13,12 @@ npx skills add jeremiedrazic/my-staff --skill <skill-name>   # ~70 agents
 claude plugin marketplace add jeremiedrazic/my-staff && claude plugin install frontend@my-staff
 ```
 
+## Skills
+
+| Skill | When to use it |
+| :- | :- |
+| [`review-react-component`](skills/review-react-component/SKILL.md) | Review a React component against the house checklists — its props API and layers, accessibility past the obvious, behaviour under real data, presentation at every width, and the stories that prove it works. Use when a branch adds or changes a component, or when auditing one that already exists. Not for a whole-branch pass over many files, which is craft:review-pass; not for building or changing the component, which is frontend:build-react-component. |
+
 ## Checklists
 
 - [`react-component-accessibility`](checklists/react-component-accessibility/00-index.md) — 4 sections
