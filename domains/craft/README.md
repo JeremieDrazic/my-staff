@@ -18,9 +18,11 @@ claude plugin marketplace add jeremiedrazic/my-staff && claude plugin install cr
 | Skill | When to use it |
 | :- | :- |
 | [`builder-contract`](skills/builder-contract/SKILL.md) | The obligations of an agent handed a task that becomes its own — when to stop and return a question instead of guessing, what counts as done, and the report owed with the work. Use before building, changing or removing anything on someone else's behalf, and when writing or auditing a builder role. Not for judging work already done, which is craft:reviewer-contract; not for writing the brief that is handed over, which is craft:delegate-a-task. |
+| [`delegate-a-task`](skills/delegate-a-task/SKILL.md) | Turn a request into work an agent can finish alone, without coming back with questions. Use when handing a feature, a fix or a removal to an agent or a teammate who will not be able to ask mid-course, and when a brief came back with questions instead of work. Not for carrying out the work, which is craft:builder-contract; not for judging it afterwards, which is craft:reviewer-contract. |
 | [`reviewer-contract`](skills/reviewer-contract/SKILL.md) | The obligations every reviewer owes — a fixed report shape, a shared severity scale, a verdict, and a scope that cannot widen. Use before reviewing a change, a diff, a pull request or a document, and when writing or auditing a reviewer role. Not for carrying out the review's own domain pass, which belongs to that domain's skill; not for routing several reviewers over one diff, which is craft:review-pass. |
 
 ## Checklists
 
 - [`build-report`](checklists/build-report/00-index.md) — 4 sections
+- [`delegation-brief`](checklists/delegation-brief/00-index.md) — 4 sections
 - [`review-report`](checklists/review-report/00-index.md) — 4 sections

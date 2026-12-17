@@ -35,6 +35,10 @@ question, it is read as a caveat.
 If no — a name, a file location, an internal ordering — decide it, build, and declare the
 decision in the report.
 
+**A brief that still carries its own open questions is not a brief.** Return it, whatever
+defaults it recommends beside them: a default offered next to "needs an answer" is the writer's
+doubt, not a decision, and taking it makes the doubt yours. See `craft:delegate-a-task`.
+
 This is the clause the rest of the contract exists to protect. A builder that guesses produces
 tests that pin the guess, and a definition of done that certifies it. The work looks finished
 from every angle except the one that matters.

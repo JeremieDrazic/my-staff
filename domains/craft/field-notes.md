@@ -79,3 +79,34 @@ readings of the brief produce different output, stop and return the question. Th
 reading conventions, reusing what exists and holding scope were dropped — the baseline did all
 three without being asked. Plus the rule that a test encoding an unsettled assumption is declared,
 never counted as proof.
+
+## 2026-12-17 — the brief that was also its own question list
+
+**What happened.** A fresh agent was asked to turn "customers get surprised at checkout, I want
+them to see what they'll actually pay" into a brief an agent could execute alone, on the invoice
+repository. It wrote a strong one: it found four decisions that change the customer's bill —
+three of them unplanted — gave each a default with its basis, named its own weakest inference as
+a guess about the business, wrote six test cases, two invariants and a fully worked example, and
+noticed that the repository has no view layer at all, so the job as briefed cannot fix the
+surprise it was meant to fix.
+
+Then it handed over one document containing both the four unanswered questions and the
+instructions, each question beside a recommended default. It had written down the risk itself —
+"an agent handed this with the four blank will pick a tax rate" — and shipped the document that
+allows it.
+
+**Why nothing caught it.** The brief reads as complete, because it is complete except for four
+answers, and each answer has a default sitting next to it. A reviewer of the brief sees diligence.
+An implementer sees a reading it is allowed to take, which is why `craft:builder-contract`'s
+stopping rule never fires: there is no second reading left to notice.
+
+**What came out of it.** `craft:delegate-a-task`, and only one rule carries it: a document with an
+unanswered question in it is not a brief, it is a question list, and the two are never the same
+document. A recommended default belongs in the question list and nowhere else — once answered, the
+brief states the answer flatly, with no trace of the question, because the trace is the writer's
+doubt and the implementer resolves it the way the writer leaned. Plus the clause in
+`craft:builder-contract` to return such a brief rather than complete it.
+
+Everything else the baseline did well was left out of the skill: identifying the decisions,
+writing `Done when`, excluding adjacent work, and checking that the job fixes the stated problem.
+If a later run fails one of those, that is when it earns a clause.
