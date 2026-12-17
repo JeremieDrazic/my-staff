@@ -1,0 +1,22 @@
+{
+  "$schema": "../../shared/schemas/domain.schema.json",
+  "name": "frontend",
+  "family": "engineering",
+  "summary": "Reviewing and building React components: the house contract, accessibility past the obvious, responsive and right-to-left behaviour, and the stories that prove a component works.",
+  "status": "draft",
+  "version": "0.1.0",
+  "keywords": [
+    "react",
+    "component",
+    "design system",
+    "base ui",
+    "accessibility",
+    "wcag",
+    "storybook",
+    "responsive",
+    "rtl",
+    "props api",
+    "typescript"
+  ],
+  "requires": []
+}

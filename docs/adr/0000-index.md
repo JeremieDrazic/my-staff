@@ -10,3 +10,4 @@ was reversed keeps its file and gains a note; deleting it would delete the reaso
 - [0005](0005-a-rule-outside-the-linter-does-not-exist.md) — a rule outside the linter does not exist
 - [0006](0006-delegate-to-external-tools.md) — delegate to external tools, never vendor them
 - [0007](0007-three-agent-shapes-enforced-by-tools.md) — three agent shapes, enforced by the tools list
+- [0008](0008-a-checklist-is-triaged-by-who-enforces-it.md) — a checklist is triaged by who enforces it
