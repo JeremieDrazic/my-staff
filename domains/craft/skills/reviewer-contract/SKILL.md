@@ -108,7 +108,8 @@ Rules the shape carries:
   `clean` if there is nothing. A change that fails in eleven places does not merge, whatever the
   severity of each one taken alone — and the verdict is the line a gate reads, so it carries that
   or it is worse than no verdict.
-- **Every finding has a `path:line`**, or a line range where the fault spans one. A finding
+- **Every finding has a `path:line`**, repository-relative, or a line range where the fault spans
+  one. An absolute path is a path that means nothing in anybody else's checkout. A finding
   without a location cannot be checked, and will not be.
 - **A finding may be `blocking` on an assumption you could not verify.** Name the assumption in
   the finding, and put the question that settles it under `Questions for the author`. Downgrading

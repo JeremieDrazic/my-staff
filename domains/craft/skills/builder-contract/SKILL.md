@@ -146,7 +146,10 @@ green `DoD` in the same report is the shape of a build that answered the wrong q
 correct line for work that deliberately leaves a build red; a template that only ever reads `✓`
 teaches the opposite. Quote the output either way.
 
-**A gate the repository does not have is reported as `no script`, not as a failure.** A small
+**A gate the repository does not have is reported as `no script`, not as a failure.** And a gate
+that exists but **cannot reach what you built** — a validator that only walks its own repository,
+a test runner that does not see a target project — is `not run`, with the reason, which is a third
+thing again: the check is real, it simply has no path to this artefact. A small
 repository with only a test command has one gate, and a line reading `typecheck ✗` about a command
 that does not exist is noise pretending to be rigour.
 

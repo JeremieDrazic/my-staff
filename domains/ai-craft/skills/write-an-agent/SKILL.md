@@ -48,25 +48,50 @@ The second is sometimes right — a narrow allowlist that blocks a step the role
 silently, which is worse. What is never right is believing the first while having written the
 second.
 
+**And there is a third state the honest answer sits in: you wrote the grant and cannot confirm it
+binds.** Write both. The constrained grant, and the same limit stated in the role as an
+instruction, with what to do when something falls outside it — route the blocked step into `Not
+verified` rather than around the grant. Then say in the report which of the two you are relying
+on. In this repository the pairing of shape and contract is enforced by `staff validate`; in a
+target project it is prose, and a role that pretends otherwise is the failure above wearing a
+better hat.
+
 ## What the role says, and what it does not
 
 - **The one job**, in a sentence. A role that needs "and" is two roles.
 - **What it must not do**, where that is not already settled by the tools.
 - **Where the knowledge lives.** Load a skill rather than restating its procedure: one home per
   piece of analysis, and the role stays short enough to read.
+  - **When the skill it loads is wrong**, the fix belongs in the skill, in its own change. The
+    role reports it under `Seen` and does not quietly carry a corrected copy — that is how the two
+    diverge. A line in the role is acceptable only as a stopgap, said to be one, with the `Seen`
+    entry naming where it should move.
 - **Point at the repository's own conventions, and say to follow the file rather than your copy of
   it.** The measured run did this unprompted and it is the line that stops a role rotting.
-- **What it hands back** — by naming the contract, not by inventing a template.
+- **What it hands back** — by naming the contract, not by inventing a template. Naming it is not
+  the same as being silent about the output: the role owes a contract *and* whatever its domain
+  adds to the contract's sections.
+- **A model, only when the choice is deliberate.** `shared/templates/agent.reviewer.md` carries
+  `model:` because a role sometimes needs one pinned; `inherit` is the right default and an
+  unexplained pin is a cost decision nobody made.
 
 It does **not** carry the procedure, the severity scale, the report shape or the criteria. Those
 are a skill, a contract and a checklist, each with one copy.
 
+It **does** say what goes into the contract's sections *in this domain*, which is neither the
+shape nor the procedure: that an unobtainable row count belongs under `Not verified` and does not
+soften a severity, that a particular absence is a blocker here. One measured run added exactly
+those two lines after watching its own role produce a report without them.
+
 ## Then prove it
 
-A role is finished when it has been handed a real task and the output was read. Write the fixture
-with the task — the measured run noticed that the repository's own sample migration was an
-adversarial fixture, and reading its role against it is what made it widen "takes a lock" to
-"blocks reads **or** writes", which would otherwise have let a `CREATE INDEX` through.
+A role is finished when it has been handed a real task and the output was read.
+
+**Look for the fixture before writing one.** A repository that has the problem usually contains an
+example of it — both measured runs found the same adversarial migration already sitting in
+`migrations/`, and reading the role against it is what made one of them widen "takes a lock" to
+"blocks reads **or** writes", which would otherwise have let a `CREATE INDEX` through. Write one
+only when nothing there fails.
 
 Run it once, on something that should fail. A role that has only ever been run on clean input is a
 role nobody has tested.

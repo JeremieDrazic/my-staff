@@ -128,3 +128,31 @@ One thing recurred across all three, as it has in `craft` and `frontend`: **ever
 invented its own severity or verdict vocabulary.** Four baselines, four scales, four tasks. It is
 the single most reliably reproduced failure measured in this repository, and it is why every role
 and every review skill here loads a contract before it does anything else.
+
+## 2026-12-20 — the validator cannot reach the thing it is cited as enforcing
+
+**What happened.** `write-an-agent` passed its first real run. The role it produced was read-only
+by a constrained grant, loaded the contract instead of inventing a verdict scale, loaded the
+existing skill instead of restating it, and was **run against the adversarial migration already in
+the repository** — which corrected it twice, once for the lock test and once for absolute paths in
+every location cell that no re-reading would have surfaced.
+
+Then it reported a gap that is not in a skill at all. `write-an-agent` cites `staff validate` as
+the thing that enforces the shape-and-contract pairing — a reviewer that forgets
+`craft:reviewer-contract` is refused. But `staff validate` walks this repository's own `domains/`
+and takes no path, so **a role installed in a target project is unreachable by the validator the
+skill names as its enforcement.** The pairing is mechanical here and prose everywhere a role is
+actually used.
+
+**Why nothing caught it.** Every skill was written and tested from inside this repository, where
+the validator does reach. Nothing had been installed anywhere else and then checked.
+
+**What came out of it, today.** The skill now says it: enforced here, prose in a target project,
+and a role that pretends otherwise is the bare-`Bash` failure wearing a better hat. It also now
+sanctions the third state that run was honestly in — the grant written and its binding
+unverifiable — by requiring both the grant and the same limit stated as an instruction, plus a line
+in the report saying which of the two is being relied on.
+
+**What is still owed.** `staff validate <path>`, so an installed role or skill can be checked where
+it lives. Until that exists, the repository's own law one is weaker outside the repository than
+inside it, and this note is the record of knowing that.
