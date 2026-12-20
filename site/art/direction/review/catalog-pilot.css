@@ -2,6 +2,10 @@
   container-type: inline-size;
 }
 
+.mobile-world-brand {
+  display: none;
+}
+
 .catalog-pilot {
   position: absolute;
   z-index: 2;
@@ -336,6 +340,29 @@
     position: absolute;
     inset: 0 0 auto;
     clip-path: polygon(0 0,100% 0,100% 100%,84% 100%,84% 14%,17% 14%,17% 100%,0 100%);
+  }
+
+  .stage[data-scene="library"]::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 110px;
+    z-index: 1;
+    background: linear-gradient(90deg, transparent, #15243ad9 17%, #15243a 32%, #15243a 68%, #15243ad9 84%, transparent);
+    pointer-events: none;
+  }
+
+  .mobile-world-brand {
+    display: block;
+    position: absolute;
+    z-index: 4;
+    left: 18px;
+    top: 16px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: -.7px;
+    text-decoration: none;
   }
 
   .catalog-pilot {

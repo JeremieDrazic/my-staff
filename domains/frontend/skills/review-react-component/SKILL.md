@@ -44,7 +44,11 @@ Load only what the component is:
 | can be operated by a person | [react-component-accessibility](references/react-component-accessibility.md) |
 | takes data, or has more than one state | [react-component-resilience](references/react-component-resilience.md) |
 | draws anything | [react-component-presentation](references/react-component-presentation.md) |
-| lives in `ui/` or `patterns/` | [react-component-evidence](references/react-component-evidence.md) |
+| belongs to `ui/` or `patterns/` — **the layer you named, not the folder it sits in** | [react-component-evidence](references/react-component-evidence.md) |
+
+Select on the layer from step 1, never on the path. A component filed in `ui/` that fetches its
+own subject is a business component that cannot have a story without a network mock, so the
+evidence criteria are a consequence of the layer finding rather than findings of their own.
 
 A button in `ui/` loads four of the five. A business component that renders a list loads all
 five. Loading one you do not need costs a review's attention, which is the budget this skill is
@@ -54,6 +58,11 @@ spending.
 
 Read the whole file, and as much around it as judging it needs — the callers, the layer's
 neighbours, the repository's conventions file. Then report only on the change.
+
+**When there is no diff** — a new file, a single commit, a tree somebody hands you — the component
+is the change, and anything the repository marks as pre-existing stays out of scope. Say which of
+the two you reviewed; the author reads "I reviewed your file" and "I reviewed your change"
+differently.
 
 **Read the conventions file if there is one.** On the measured run, four of the fourteen defects
 were found *only* because the target repository stated the rule in its own `CONVENTIONS.md`. A
@@ -70,7 +79,10 @@ Open the component — the gallery is usually `pnpm storybook` — and look:
 - screenshots at **390, 768 and 1280 px**;
 - one at **200 % zoom**, one in **dark mode**, one with **`dir="rtl"`**;
 - the **real dataset** if there is one, not three invented rows;
-- a contrast figure from a tool, never from an opinion about a hex value.
+- a contrast figure from a tool, never from an opinion about a hex value. A ratio **computed**
+  from the hex is acceptable in between, on one condition: name the background you assumed, because
+  the figure is only true against it — and list it under `Not verified` too, since the rendered
+  surface was never read.
 
 **If you cannot open it, those criteria are `Not verified`, named one by one.** They are not
 passed, and they are not quietly dropped. A component judged from its source is a component
@@ -81,8 +93,9 @@ reviewer, test or person said so.
 
 A defect a linter, a formatter or the type checker can decide is a **missing rule**, not a
 finding: it goes to `craft:rule-to-lint` and, in a repository with no linter configuration at
-all, to `frontend:adopt-component-rules`. Report that the rule is absent, once, rather than its
-instances one by one.
+all, to `frontend:adopt-component-rules`. Report each absent rule once, with the places it
+would have fired, rather than one finding per place. Seven absent rules with their locations is
+actionable; "there is no linter" is not.
 
 Behaviour that is wrong is still a finding even when a linter would also catch it — a missing
 effect dependency stops a feature working. The question is whether behaviour is wrong, never

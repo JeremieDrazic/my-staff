@@ -169,3 +169,33 @@ would have been, because listing what only the requester could decide is what su
 customer-facing surface lives in another repository entirely. Withholding is not caution; it is
 the step that does the finding. Said that way, the discipline survives an impatient requester —
 which is the only time it matters.
+
+## 2026-12-20 — the verdict said "approve with comments" about a component that needed rewriting
+
+**What happened.** `craft:reviewer-contract` and `frontend:review-react-component` were run
+together on the planted component. The review was good: the layer named from what the component
+knows rather than where it sits, every other finding a consequence of it, seven absent lint rules
+routed out of the findings table, eleven unverified criteria named one by one, nothing written.
+
+Then the contract's own arithmetic produced a lie. Eleven findings at `defect`, none at
+`blocking` — because each one was individually repairable — so the mandated first line read
+`approve with comments`, on a component the same report said needed splitting rather than
+annotating. The reviewer had to write a "stop notice" under the verdict to undo it.
+
+**Why nothing caught it.** The verdict was defined from severity alone. The stop rule was added
+later, in a different section, and nothing connected the two: a change can fail in eleven
+individually recoverable ways and still be unmergeable, and the scale had no way to say so.
+
+**What came out of it.** `block` now fires when the stop rule fires, whatever the severity of each
+finding alone. Three more holes the same run named: "stop reviewing" did not say whether to report
+what you already had (it does, labelled non-exhaustive); the ten-finding threshold rewarded
+regrouping findings to stay under it, so the count is now stated as a signal rather than a quota —
+if you are deciding how to bucket in order to stay under ten, the grouping is the answer; and the
+four levels had nowhere to put an under-specified public contract — props not exported, no
+`className` or `ref` passthrough, a callback handing back the event instead of the value. Those
+are defects whose cost is paid by callers rather than users, and they were being dropped.
+
+Plus the two-scales confusion: every domain checklist ships its own `P0 / P1 / P2` priorities and
+its own report format, while the contract mandates a different scale and a different shape.
+Nothing said which won. One report, one scale — the contract's; a checklist's own format block is
+for running it standalone.

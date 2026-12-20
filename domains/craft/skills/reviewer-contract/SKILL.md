@@ -51,6 +51,12 @@ likely it is to fire — both of those belong in the finding's own text.
 naming and ordering preferences are not findings: they are a missing rule, routed to
 `craft:rule-to-lint`.
 
+**A contract defect is a defect.** Props not exported, no `className` or `ref` passthrough, a
+callback that hands back the event instead of the value — none of that misbehaves on screen, and
+all of it behaves wrongly at the boundary where callers live. The cost is paid by every future
+caller instead of by a user today, which makes it less visible and not less real. It is not style,
+and there is no level below `note` to hide it in.
+
 **That a linter would have caught it is not a reason to drop it.** `react-hooks/exhaustive-deps`
 reports a missing dependency, and a missing dependency still stops the feature working: report it
 as a `defect`, and name the absent rule as well. The question is only ever whether behaviour is
@@ -82,7 +88,10 @@ Verdict: block | approve with comments | clean
 Rules the shape carries:
 
 - **The verdict is the first line**, and it is one of those three words. `block` if any finding is
-  blocking; `approve with comments` if there is anything else; `clean` if there is nothing.
+  blocking **or if the stop rule below fired**; `approve with comments` if there is anything else;
+  `clean` if there is nothing. A change that fails in eleven places does not merge, whatever the
+  severity of each one taken alone — and the verdict is the line a gate reads, so it carries that
+  or it is worse than no verdict.
 - **Every finding has a `path:line`**, or a line range where the fault spans one. A finding
   without a location cannot be checked, and will not be.
 - **A finding may be `blocking` on an assumption you could not verify.** Name the assumption in
@@ -96,13 +105,25 @@ Rules the shape carries:
 - **Report every `blocking` and `defect`. Cap `risk` and `note` at three each**, highest first.
   Over the cap, the surplus is one line saying how many were dropped.
 - **If `blocking` plus `defect` passes ten, stop reviewing and say so.** A change that fails in
-  ten places needs splitting, not annotating, and a review that long will not be read.
+  ten places needs splitting, not annotating, and a review that long will not be read. **Report
+  what you already have, labelled as not exhaustive** — withholding findings you have already made
+  helps nobody — and say which passes you did not finish.
+
+  The count is a signal, not a quota. If you catch yourself deciding how to group two findings in
+  order to stay under ten, the grouping is already the answer: you are past it. Two findings with
+  the same cause were always one finding, and ten honest ones mean the change needs splitting.
 - **`Not verified` is never empty** unless you really did run everything the findings depend on.
   Say which tool you could not run; "I read it" and "I ran it" are different claims.
 - **Questions are a section, not asides.** A question buried in a finding gets answered by nobody.
 
 Before sending it, run [review-report](references/review-report.md) over it. In audit mode the
 same checklist evaluates somebody else's report, including one an agent wrote.
+
+**One report, one scale: this one.** A domain checklist carries its own `P0 / P1 / P2` priorities
+and its own report format block, and they are a different axis — how much a criterion matters *in
+general*, against what shipping *this instance* costs. When a skill routes you through a checklist,
+its format block does not apply: you produce one report, in the shape above. The checklist's own
+block is for running it standalone, as an audit of one component against one set of criteria.
 
 ## What makes a review fail
 
