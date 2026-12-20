@@ -1,0 +1,7 @@
+---
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { docs } from '../../data/repository';
+export function getStaticPaths() { return docs.map(document => ({ params: { slug: document.slug }, props: { document } })); }
+const { document } = Astro.props;
+---
+<ReadingLayout title={document.title} section="Documentation" active="Docs" source={document.sourceUrl}><article class="prose" set:html={document.html}/></ReadingLayout>

@@ -1,0 +1,9 @@
+---
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { skills } from '../../data/repository';
+---
+<ReadingLayout title="Skills" lead="Choose a task. Find the method that fits." section="Skills" active="Skills">
+  <div class="list-search"><label for="skill-search">Search skills</label><input id="skill-search" type="search" placeholder="Name, task or domain" autocomplete="off" data-skill-search/><p class="result-count" data-result-count role="status">{skills.length} skills</p></div>
+  <ul class="entry-list" data-skills-list>{skills.map(skill => <li data-search={`${skill.name} ${skill.title} ${skill.description} ${skill.domain} ${skill.keywords.join(' ')}`.toLowerCase()}><a href={skill.url}><strong>{skill.title}</strong><span>{skill.description.split(/\.\s/)[0]}.</span><small>{skill.domain} / {skill.name} <span class="entry-status">{skill.status}</span></small></a></li>)}</ul>
+  <p class="empty-state" data-search-empty hidden>No skills match this search. Try another task or domain.</p>
+</ReadingLayout>

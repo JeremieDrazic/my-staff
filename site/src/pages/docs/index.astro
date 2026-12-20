@@ -1,0 +1,7 @@
+---
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import { docs } from '../../data/repository';
+---
+<ReadingLayout title="Documentation" lead="Start here, then follow the task in front of you." active="Docs">
+  <ul class="entry-list">{docs.map(document => <li><a href={document.url}><strong>{document.title}</strong><span>{document.summary}</span></a></li>)}</ul>
+</ReadingLayout>

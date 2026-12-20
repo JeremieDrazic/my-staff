@@ -31,6 +31,12 @@ value is supplying one.
 
 ## The frontmatter is a portability question, not a style question
 
+**Expect the validator to be absent.** "Somebody wrote this skill" usually means it lives outside
+this repository, with no `domain.json`, no `staff` binary and nothing to run. Several criteria in
+`skill-quality` defer to a check you therefore cannot execute: report those consequences as read
+from the rule, say so under `Not verified`, and do not soften a finding because you could not watch
+a machine refuse it. The rule is the authority; the validator is its convenience.
+
 Check every key against the six that survive everywhere: `name`, `description`, `license`,
 `compatibility`, `metadata`, `allowed-tools`. **Anything else makes a claude.ai upload fail, with
 no partial success and no useful message.** `user-invocable`, `argument-hint`, `model`, `effort`,
@@ -73,16 +79,27 @@ most often argued rather than measured. Write six prompts into the report:
 - **three near-misses that should not**, sharing its keywords. An obviously unrelated prompt tests
   nothing.
 
-Give the description alone to a fresh agent with those six. A description that catches the
-near-misses is worse than one that misses a trigger: it loads over the skill that should have
-answered, and nothing reports it.
+Give the description alone to a fresh agent with those six, and report the two counts.
+
+**Say what the test measured and what it did not.** One description in isolation answers whether it
+*over-fires*; it cannot answer whether it loads *over* the skill that should have answered, because
+the near-misses had nothing to lose to. A clean result is therefore a `risk` cleared, not a defect
+disproved — and a description that catches a near-miss is worse than one that misses a trigger,
+because the wrong skill answering is a failure nothing reports.
 
 ## Then the rest, from the checklist
 
-Trigger, body, portability, evals, safety — run `skill-quality` and report per the contract. Add
-one line the generic report does not carry: **whether this skill should exist.** If an agent with
-no skill already does everything it asks, say so; that is a finding, not rudeness, and the measured
-run reached it unaided.
+Trigger, body, portability, evals, safety — run `skill-quality` and report per the contract.
+
+Two things go in a named block of their own, immediately after the findings table and before the
+questions — not as a summary paragraph above the verdict, which the contract names as an
+anti-pattern:
+
+- **Whether this skill should exist.** If an agent with no skill already does everything it asks,
+  say so. That is a finding, not rudeness, and both measured runs reached it unaided.
+- **The safety pass, when it is clean.** One line — what you read and what you did not find. A
+  clean pass on a section with five P0 items is worth stating, and the findings table has no row
+  for an absence of findings.
 
 ## What makes a skill audit fail
 

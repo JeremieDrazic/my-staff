@@ -1,0 +1,13 @@
+---
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+import { skills } from '../../../data/repository';
+import { renderMarkdown } from '../../../data/content-model';
+export function getStaticPaths() { return skills.map(skill => ({ params: { domain: skill.domain, skill: skill.name }, props: { skill } })); }
+const { skill } = Astro.props;
+const html = renderMarkdown(skill.body, skill.sourcePath);
+---
+<ReadingLayout title={skill.title} lead={skill.description.split(/\.\s/)[0] + '.'} section="Skills" active="Skills" source={skill.sourceUrl}>
+  <p class="skill-meta">{skill.domain} / {skill.name} <span>{skill.status}</span></p>
+  <section class="install-section" aria-labelledby="install-title"><h2 id="install-title">Install this skill</h2><div class="copy-command"><code>{skill.command}</code><button type="button" data-copy={skill.command}>Copy</button></div><p class="copy-status" role="status" data-copy-status></p><a class="plain-link" href={`${skill.url}source.md`}>Read as Markdown</a></section>
+  <article class="prose" set:html={html}/>
+</ReadingLayout>

@@ -31,6 +31,16 @@ or a short snippet. Past that you are designing, and a design belongs in a quest
 The change is what you review: the diff, plus as much of the surrounding code as you need to
 judge it. Read widely, report narrowly.
 
+**When there is no diff** — a standing artefact somebody asks you to look at, a single commit, a
+tree handed to you — the whole thing is the unit, and you say so in a line above the findings. The
+contract's warning against reviewing the file instead of the change does not apply where there is
+no change: it exists to stop pre-existing debt being billed to today's author, and here there is
+no author of a change to bill.
+
+A finding about something **absent** carries the nearest location it has — the directory that
+should hold it, the file where it should have been declared. An absence has no line and is not
+therefore unlocatable.
+
 Anything true before the change goes under `Out of scope`, never into the findings and never into
 the verdict. A review that bills pre-existing debt to today's author gets dismissed whole, and
 takes its real findings with it.
@@ -42,10 +52,16 @@ likely it is to fire — both of those belong in the finding's own text.
 
 | Level | What it means |
 | :- | :- |
-| **blocking** | shipping it causes harm a later fix cannot undo — data lost or corrupted, a credential exposed, a security hole, a record that should exist and will not. Silence makes this worse, not lesser: a fault nobody will notice is harder to undo, not easier |
-| **defect** | it behaves wrongly, and a later fix repairs it completely. A bug that needs an unlucky sequence to appear is still a defect; say how likely in the finding |
-| **risk** | correct for every input this change admits, and wrong after a change someone can name |
+| **blocking** | it costs whoever relies on it something a later fix cannot give back, **or** it stops the thing being usable at all. Running code: data lost or corrupted, a credential exposed, a record that should exist and will not. A tool, a document, a configuration: it cannot be installed, or a step silently does nothing. Silence makes this worse, not lesser — a fault nobody will notice is harder to undo, not easier |
+| **defect** | it does its job wrongly, and a later fix repairs it completely. A fault that needs an unlucky sequence to appear is still a defect; say how likely in the finding |
+| **risk** | correct for everything this change admits, and wrong after a change someone can name — **including a change in its surroundings**: a fact that will date, a budget that will be exceeded, context that will be compacted |
 | **note** | correct, and a future reader is likely to break it — say why it is right |
+
+**What is being reviewed is not always code.** The levels are graded on what the thing costs the
+people and agents that depend on it, whatever it is. A skill that cannot be uploaded is
+`blocking` for the same reason a missing audit record is: the reliance fails, and nobody is told.
+A paragraph of background crowding the rules out of the top of a file is a `defect` — the
+artefact does its job wrongly — not a note about cost.
 
 **There is no style level.** A finding describes wrong behaviour or a real exposure. Formatting,
 naming and ordering preferences are not findings: they are a missing rule, routed to
@@ -124,6 +140,34 @@ and its own report format block, and they are a different axis — how much a cr
 general*, against what shipping *this instance* costs. When a skill routes you through a checklist,
 its format block does not apply: you produce one report, in the shape above. The checklist's own
 block is for running it standalone, as an audit of one component against one set of criteria.
+
+### Translating between the two
+
+A checklist priority orders **work**. A level grades **a finding**. Where a criterion's priority
+suggests a level, it is a default and nothing more:
+
+| Criterion | Usually becomes | Because |
+| :- | :- | :- |
+| **P0** | `blocking` or `defect` | a P0 is "it will not work, or nobody will find it" |
+| **P1** | `defect` or `risk` | expected on anything published, and usually recoverable |
+| **P2** | `note` | polish, and the place where "correct but fragile to a reader" lives |
+
+**Read the level off the instance, never off the priority.** The same criterion lands anywhere on
+the scale depending on what this change does with it: a missing `aria-label` is one P1 criterion
+that is `blocking` on a destructive control and a `note` on a decorative icon.
+
+**And the defaults above invert on an artefact whose faults are all reversible.** Reviewing a
+skill, a configuration or a document, nothing is irrecoverable — you edit the file and republish —
+so almost every P0 lands at `defect`, and the sharpest finding is often a P2. Measured
+2026-12-20: in an audit of one skill, the single `blocking` finding came from a P2 anti-pattern,
+and the P0 items produced one `defect` and one clean pass.
+
+There, the priority carries almost no severity signal and the question that does is a different
+one: **is the fault mechanical and invisible?** Something that refuses an install outright, or a
+step that silently does nothing, outranks anything a reader would notice.
+
+If you find yourself copying a priority into the level column, you have stopped reviewing and
+started transcribing.
 
 ## What makes a review fail
 

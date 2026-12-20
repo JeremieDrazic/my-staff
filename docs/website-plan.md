@@ -1,6 +1,14 @@
 # Website and art direction plan
 
-Status: agreed direction; first composition studies produced; implementation has not started.
+Status: first Astro implementation running; visual design continues through iterations.
+
+The user has chosen to start the real site and defer further library layout review.
+The first iteration keeps the scene inside the viewport, uses the approved reference
+images, and implements minimal navigation, a searchable source-derived skill catalog,
+skill detail pages, documentation and original Markdown access for agents. Long
+reading content scrolls within the page. See the [site README](../site/README.md)
+for commands and current limitations. The world remains static; natural weather
+transitions and PixiJS animation are later iterations.
 
 ## Purpose and ownership
 
@@ -11,12 +19,12 @@ structured content and original instructions directly.
 
 Codex owns website design, frontend implementation, art direction, asset production
 and scene animation. Claude Code owns repository chores and shared infrastructure.
-The agreed website directory is `site/`. Shared integration is a coordination
-point before scaffolding. Root package/workspace changes, CI, shared
+The agreed website directory is `site/`, with its own package and lockfile.
+Root package/workspace changes, CI, shared
 validation, repository restructuring and deployment configuration belong to Claude
 Code. Website-specific code, styles, assets and tests belong to Codex.
 
-No implementation or deployment is included in this planning step.
+Deployment is not part of this iteration.
 
 ## Agreed visual direction
 
@@ -303,16 +311,17 @@ current library reference, including the foreground lamp overlap. Reuse this
 source across desktop and mobile instead of regenerating the room.
 Earlier white-card and dark-reading treatments are superseded explorations.
 
-The user has prioritized finishing UI design before application implementation.
+Earlier, the user prioritized finishing UI design before application implementation;
+the latest decision above supersedes that sequence.
 The [desktop readability refinement](../site/art/direction/studies/04-readability/README.md)
 was approved: larger type, clearer hierarchy and a calm sky behind the content.
 The [mobile homepage and modern library extensions](../site/art/direction/studies/05-responsive-ui/README.md)
 are now available as proposals, together with a proposed color and type foundation.
-Resolve the remaining interface states before scaffolding the site.
+These studies remain references for later interface iterations.
 
 The first [desktop/mobile homepage and two library studies](../site/art/direction/studies/01-compositions/README.md)
 are historical explorations. Subsequent user-approved references take precedence:
 the original landscape with the readable contemporary homepage, and the supplied
 library composition with the restrained grimoire page and overlapping lamps.
-The site directory is agreed; coordinate shared workspace integration with Claude
-Code before scaffolding the application.
+Shared workspace integration remains with Claude Code; the application runs
+independently inside the agreed site directory.

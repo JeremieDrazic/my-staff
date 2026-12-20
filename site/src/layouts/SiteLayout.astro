@@ -1,0 +1,29 @@
+---
+import World from '../world/World.astro';
+import '../styles/site.css';
+interface Props { title?: string; description?: string; scene?: 'intro' | 'library'; active?: string }
+const { title = 'my-staff', description = 'Skills, roles and checklists for working with AI agents. Built by Jérémie Drazic.', scene = 'library', active = '' } = Astro.props;
+const navigation = [{ href: '/skills/', label: 'Skills' }, { href: '/docs/', label: 'Docs' }, { href: '/about/', label: 'About' }];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content={description}/>
+    <meta name="theme-color" content="#13243b"/>
+    <title>{title === 'my-staff' ? title : `${title} · my-staff`}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  </head>
+  <body class:list={[`scene-${scene}`]}>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <World kind={scene}/>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="my-staff home">my-staff</a>
+      <nav class="desktop-navigation" aria-label="Main navigation">{navigation.map(link => <a href={link.href} aria-current={active === link.label ? 'page' : undefined}>{link.label}</a>)}<a href="https://github.com/jeremiedrazic/my-staff" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav>
+      <details class="mobile-navigation" data-menu><summary>Menu <span aria-hidden="true">☰</span></summary><nav aria-label="Mobile navigation">{navigation.map(link => <a href={link.href} aria-current={active === link.label ? 'page' : undefined}>{link.label}</a>)}<a href="https://github.com/jeremiedrazic/my-staff" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav></details>
+    </header>
+    <main id="content" class:list={[scene === 'intro' ? 'intro-content' : 'library-content']} tabindex="-1"><slot/></main>
+    <script>import '../scripts/site';</script>
+  </body>
+</html>
