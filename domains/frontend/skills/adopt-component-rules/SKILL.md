@@ -1,10 +1,6 @@
 ---
 name: adopt-component-rules
 description: Turn component conventions into rules a machine refuses — the linter configuration, the fixtures that prove each rule still fires, and the honest list of what stays prose. Use when a codebase has conventions nobody enforces, when a review keeps reporting the same defect, or when a repository has no linter at all. Not for reviewing a component, which is frontend:review-react-component; not for the general case of turning one finding into a rule, which is craft:rule-to-lint.
-metadata:
-  checklists:
-    - react-component-api
-    - react-component-presentation
 ---
 
 A convention nobody enforces is a convention an agent drops first under task pressure. This skill

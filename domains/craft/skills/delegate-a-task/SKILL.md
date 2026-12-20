@@ -106,6 +106,10 @@ whether the implementer would have to guess.
 - **Not part of this job** — the adjacent work you can already see. Without it the implementer
   either does it or wonders whether it was forgotten.
 
+Run [delegation-brief](references/delegation-brief.md) over it before sending either document. In
+audit mode the same checklist evaluates a brief you have been handed, and says whether it can be
+executed without guessing.
+
 ## Check that the job fixes the problem
 
 Read back what the person said was wrong, then read what the brief produces. If doing the whole

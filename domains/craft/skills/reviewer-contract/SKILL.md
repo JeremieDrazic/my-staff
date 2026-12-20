@@ -101,6 +101,9 @@ Rules the shape carries:
   Say which tool you could not run; "I read it" and "I ran it" are different claims.
 - **Questions are a section, not asides.** A question buried in a finding gets answered by nobody.
 
+Before sending it, run [review-report](references/review-report.md) over it. In audit mode the
+same checklist evaluates somebody else's report, including one an agent wrote.
+
 ## What makes a review fail
 
 - **A scale the reviewer invented.** "Blockers / bugs / nits" reads well and aggregates with

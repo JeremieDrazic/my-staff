@@ -182,3 +182,25 @@ test('a checklist no skill declares is reported', () => {
   })
   assert.ok(found.includes('checklist/undeclared'))
 })
+
+/** `staff sync` copies a declared checklist in, but a copy no step links is a file nobody opens. */
+test('a declared checklist the body never links is refused', () => {
+  const files = {
+    'domains/craft/domain.json': domainManifest('craft'),
+    'domains/craft/checklists/review/00-index.md': '# Review\n\n- [01-a.md](01-a.md)\n',
+    'domains/craft/checklists/review/01-a.md': '# A\n\nCriterion.\n',
+    'domains/craft/skills/do-a-thing/SKILL.md': skillFile('do-a-thing', {
+      extra: 'metadata:\n  checklists:\n    - review\n',
+    }),
+  }
+  assert.ok(errors(files).includes('skill/unlinked-checklist'))
+
+  const linked = {
+    ...files,
+    'domains/craft/skills/do-a-thing/SKILL.md': skillFile('do-a-thing', {
+      extra: 'metadata:\n  checklists:\n    - review\n',
+      body: 'Run [review](references/review.md) before finishing.\n',
+    }),
+  }
+  assert.ok(!errors(linked).includes('skill/unlinked-checklist'))
+})

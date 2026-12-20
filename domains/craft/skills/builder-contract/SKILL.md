@@ -64,7 +64,14 @@ When you stop, return:
 - <the question, in one line>
 - Readings: <A> gives <this output> · <B> gives <this other output>
 - If told to proceed without an answer, I would assume <A>, because <reason>.
+  — or — No defensible default: both readings are owned by you, and picking one is the
+  decision itself.
 ```
+
+The fallback line is a courtesy for somebody who would rather be unblocked than consulted. It is
+not always available, and offering one where it is not is how a question turns back into a guess:
+when both readings are equally legitimate and the choice belongs to whoever owns the thing being
+changed — a palette, a public contract, a tax position — say that instead of naming a favourite.
 
 Add whatever context the answerer needs to answer **without opening the repository** — the field
 or the line that creates the fork, and what else you would have decided alone. Three lines of
@@ -84,7 +91,10 @@ revision, and the revision happens after someone has already trusted the figure.
 
 ## The three modes
 
-Declared in the brief. Same tools, same report, different dominant risk.
+Declared in the brief. When it is not — and briefs usually do not — read it from the work:
+adding something that does not exist is `create`, touching something that does is `change`, taking
+something away is `remove`. Say which you read, in the report. Same tools, same report, different
+dominant risk.
 
 | Mode | What goes wrong | What the mode adds |
 | :- | :- | :- |
@@ -127,6 +137,12 @@ Seen     · <what is wrong elsewhere, not touched>
 
 `Assumed` is empty whenever the stopping rule was applied properly. A non-empty `Assumed` and a
 green `DoD` in the same report is the shape of a build that answered the wrong question.
+
+**A gate the repository does not have is reported as `no script`, not as a failure.** A small
+repository with only a test command has one gate, and a line reading `typecheck ✗` about a command
+that does not exist is noise pretending to be rigour.
+
+Before handing it back, run [build-report](references/build-report.md) over the report.
 
 ## Why Learned is required
 

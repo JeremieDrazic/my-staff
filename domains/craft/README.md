@@ -25,4 +25,5 @@ claude plugin marketplace add jeremiedrazic/my-staff && claude plugin install cr
 
 - [`build-report`](checklists/build-report/00-index.md) — 4 sections
 - [`delegation-brief`](checklists/delegation-brief/00-index.md) — 4 sections
+- [`drift-families`](checklists/drift-families/00-index.md) — 5 sections
 - [`review-report`](checklists/review-report/00-index.md) — 4 sections

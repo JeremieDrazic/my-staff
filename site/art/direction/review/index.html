@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>my-staff · Interface review</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/review/styles.css" />
+    <link rel="stylesheet" href="/review/finishes.css" />
+    <link rel="stylesheet" href="/review/catalog-pilot.css" />
+    <script type="module" src="/review/review.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#review-controls">Skip to review controls</a>
+    <header class="review-bar">
+      <div class="review-label"><strong>my-staff</strong><span>Interface review</span></div>
+      <nav class="scene-switch" aria-label="Reference scene">
+        <button type="button" data-scene="intro" aria-pressed="true">Intro</button>
+        <button type="button" data-scene="library" aria-pressed="false">Library</button>
+      </nav>
+      <span class="reference-note">Original references, unchanged</span>
+    </header>
+
+    <main>
+      <div class="stage" data-scene="intro" data-light="day">
+        <img id="reference" src="/references/intro-approved.png" alt="Approved daytime intro: a midnight-blue wizard overlooks a green valley and distant castle." />
+        <div class="night-shade" aria-hidden="true"></div>
+        <div class="night-reading" hidden>
+          <h1>Your agents.<br />Better equipped.</h1>
+          <p>Practical skills, roles and checklists<br />for working with AI agents.</p>
+          <div class="night-actions"><button type="button" data-open="search-dialog">Explore skills <span aria-hidden="true">→</span></button><button type="button" data-open="contents-dialog">Read the docs <span aria-hidden="true">→</span></button></div>
+          <small>Built by Jérémie Drazic</small>
+        </div>
+        <section id="catalog-pilot" class="catalog-pilot" aria-labelledby="index-title" hidden>
+          <div class="index-topline"><span>Library / Skills</span><a href="https://github.com/jeremiedrazic/my-staff/tree/main/domains" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span></a></div>
+          <div class="index-rule" aria-hidden="true"><span>✳</span></div>
+          <div class="index-layout">
+            <aside class="index-margin"><p>Subjects</p><nav id="index-subjects" aria-label="Skill subjects"></nav><p class="index-note">Ready domains contain evaluated skills.<br /><br />Draft domains are still taking shape.</p></aside>
+            <div class="index-main">
+              <header class="index-heading"><h1 id="index-title">The skill index</h1><p>Find a method for the work ahead.</p></header>
+              <form id="index-form" class="index-tools" role="search">
+                <label class="index-search"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="sr-only">Search the skill index</span><input id="index-query" type="search" placeholder="Search the index" autocomplete="off" /></label>
+                <label class="index-mobile-subject"><span class="sr-only">Subject</span><select id="index-domain" aria-label="Subject"><option value="all">All subjects</option></select></label>
+                <label class="index-readiness"><span class="sr-only">Domain readiness</span><select id="index-readiness" aria-label="Domain readiness"><option value="all">Any readiness</option><option value="ready">Ready</option><option value="draft">Draft</option></select></label>
+              </form>
+              <div class="index-count-line"><p id="index-count" role="status">Loading the index…</p><button id="index-reset" type="button" hidden>Clear filters</button></div>
+              <div id="index-entries" class="index-entries" aria-label="Skill entries"></div>
+            </div>
+          </div>
+        </section>
+        <div id="library-foreground" class="library-foreground" aria-hidden="true" hidden><img class="foreground-left" src="/references/library-approved.png" alt="" /><img class="foreground-right" src="/references/library-approved.png" alt="" /></div>
+        <div class="hotspots" aria-label="Interactive reference areas">
+          <button type="button" class="hotspot hotspot-skills" data-open="search-dialog" aria-label="Explore skills"></button>
+          <button type="button" class="hotspot hotspot-docs" data-open="contents-dialog" aria-label="Open documentation contents"></button>
+          <button type="button" class="hotspot hotspot-weather" data-open="weather-dialog" aria-label="Explore weather"></button>
+        </div>
+        <button type="button" class="mobile-menu" data-open="menu-dialog">Menu <span aria-hidden="true">☰</span></button>
+      </div>
+
+      <section id="review-controls" class="review-controls" aria-label="Interface states">
+        <div class="review-actions">
+          <button type="button" data-open="menu-dialog">Menu</button>
+          <button type="button" data-open="search-dialog">Search skills <kbd>⌘ K</kbd></button>
+          <button type="button" data-open="contents-dialog">Contents</button>
+          <button type="button" data-open="weather-dialog">Weather</button>
+          <button type="button" id="lighting-toggle" aria-pressed="false">Night readability</button>
+        </div>
+        <p id="review-status" role="status">Open a control to review its layout. The reference images are unchanged.</p>
+        <p class="review-footnote">This is an interaction study. Library opens the new HTML index on the fixed reference. Night mode studies text contrast, not the finished weather animation.</p>
+      </section>
+    </main>
+
+    <dialog id="menu-dialog" class="paper-dialog menu-dialog" aria-labelledby="menu-title">
+      <div class="dialog-header"><h2 id="menu-title">my-staff</h2><button type="button" class="close-button" data-close aria-label="Close menu">×</button></div>
+      <div class="magic-rule" aria-hidden="true"><span>✳</span></div>
+      <nav class="menu-links" aria-label="Main navigation">
+        <button type="button" data-menu-action="intro"><span>Home</span><small>The world of my-staff</small></button>
+        <button type="button" data-menu-action="skills"><span>Skills</span><small>Find a method for your task</small></button>
+        <button type="button" data-menu-action="docs"><span>Documentation</span><small>Install, understand and contribute</small></button>
+        <button type="button" data-menu-action="about"><span>About</span><small>The project and its principles</small></button>
+        <a href="https://github.com/jeremiedrazic/my-staff" target="_blank" rel="noopener noreferrer"><span>GitHub <span aria-hidden="true">↗</span></span><small>Source, decisions and evaluations</small></a>
+      </nav>
+      <div class="menu-footer">Built by Jérémie Drazic</div>
+    </dialog>
+
+    <dialog id="search-dialog" class="paper-dialog search-dialog" aria-labelledby="search-title">
+      <div class="dialog-header"><h2 id="search-title">Find a skill</h2><button type="button" class="close-button" data-close aria-label="Close search">×</button></div>
+      <div class="magic-rule" aria-hidden="true"><span>✳</span></div>
+      <form id="search-form" role="search">
+        <label class="search-field"><span class="sr-only">Search skills</span><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="skill-query" type="search" placeholder="What do you want to do?" autocomplete="off" autofocus /><button type="button" id="clear-query" aria-label="Clear search" hidden>×</button></label>
+        <div class="filters"><label>Domain<select id="domain-filter" aria-label="Domain"><option value="all">All domains</option></select></label><label>Readiness<select id="status-filter" aria-label="Readiness"><option value="all">All statuses</option><option value="ready">Ready</option><option value="draft">Draft</option></select></label></div>
+      </form>
+      <div class="results-meta"><p id="result-count" role="status">Loading skills…</p><button type="button" id="reset-filters" hidden>Reset filters</button></div>
+      <div id="search-results" class="search-results"></div>
+      <footer class="dialog-footer">Readiness follows the domain. <span>Esc to close</span></footer>
+    </dialog>
+
+    <dialog id="skill-dialog" class="paper-dialog skill-dialog" aria-labelledby="skill-title">
+      <div class="dialog-header"><button type="button" id="back-to-results" class="text-button">← Results</button><button type="button" class="close-button" data-close aria-label="Close skill">×</button></div>
+      <div class="magic-rule" aria-hidden="true"><span>✳</span></div>
+      <p id="skill-meta" class="muted"></p><h2 id="skill-title"></h2><p id="skill-description" class="skill-description"></p>
+      <h3>Install this skill</h3>
+      <div class="command-field"><code id="skill-command"></code><button type="button" id="copy-command">Copy</button></div>
+      <p id="copy-status" role="status"></p>
+      <a id="skill-source" class="source-link" target="_blank" rel="noopener noreferrer">Read the full instructions on GitHub <span aria-hidden="true">↗</span></a>
+    </dialog>
+
+    <dialog id="contents-dialog" class="paper-dialog contents-dialog" aria-labelledby="contents-title">
+      <div class="dialog-header"><h2 id="contents-title">In the library</h2><button type="button" class="close-button" data-close aria-label="Close contents">×</button></div>
+      <div class="magic-rule" aria-hidden="true"><span>✳</span></div>
+      <nav class="contents-list" aria-label="Documentation contents">
+        <h3>Get started</h3>
+        <a href="https://github.com/jeremiedrazic/my-staff#install" target="_blank" rel="noopener noreferrer">Installation <span aria-hidden="true">↗</span></a>
+        <button type="button" id="contents-skills">Explore skills <span aria-hidden="true">→</span></button>
+        <h3>Understand the toolkit</h3>
+        <a href="https://github.com/jeremiedrazic/my-staff/blob/main/docs/architecture.md" target="_blank" rel="noopener noreferrer">Architecture <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/jeremiedrazic/my-staff/blob/main/docs/platform-matrix.md" target="_blank" rel="noopener noreferrer">Platform compatibility <span aria-hidden="true">↗</span></a>
+        <h3>Contribute</h3>
+        <a href="https://github.com/jeremiedrazic/my-staff/blob/main/docs/authoring-a-skill.md" target="_blank" rel="noopener noreferrer">Write a skill <span aria-hidden="true">↗</span></a>
+      </nav>
+      <p class="dialog-footer">Source documents open on GitHub in this review.</p>
+    </dialog>
+
+    <dialog id="about-dialog" class="paper-dialog skill-dialog" aria-labelledby="about-title">
+      <div class="dialog-header"><h2 id="about-title">About my-staff</h2><button type="button" class="close-button" data-close aria-label="Close about">×</button></div>
+      <div class="magic-rule" aria-hidden="true"><span>✳</span></div>
+      <p class="skill-description">A versioned toolkit of agent skills, roles and checklists. One source, every platform.</p>
+      <p class="skill-description">Built by Jérémie Drazic. Ready domains carry evaluated skills, executable rules enforce conventions, and decisions trace back to experience.</p>
+      <a href="https://github.com/jeremiedrazic/my-staff#the-three-laws" target="_blank" rel="noopener noreferrer">Read the project's principles <span aria-hidden="true">↗</span></a>
+    </dialog>
+
+    <dialog id="weather-dialog" class="paper-dialog weather-dialog" aria-labelledby="weather-title">
+      <div class="dialog-header"><h2 id="weather-title">A world of your choosing</h2><button type="button" class="close-button" data-close aria-label="Close weather controls">×</button></div>
+      <div class="magic-rule" aria-hidden="true"><span>✳</span></div>
+      <div class="mode-switch" role="group" aria-label="Weather mode"><button type="button" data-weather-mode="local" aria-pressed="true">Local</button><button type="button" data-weather-mode="explore" aria-pressed="false">Explore</button></div>
+      <section id="local-weather"><p class="weather-local-time"></p><h3>Local conditions unavailable</h3><p>Your location has not been requested. You can explore a scene instead.</p><button type="button" class="primary-button" id="start-exploring">Explore the weather</button></section>
+      <form id="weather-form" hidden>
+        <fieldset><legend>Weather</legend><div class="weather-options"><label><input type="radio" name="weather" value="clear" checked /><span><b aria-hidden="true">☀</b>Clear</span></label><label><input type="radio" name="weather" value="clouds" /><span><b aria-hidden="true">☁</b>Cloudy</span></label><label><input type="radio" name="weather" value="rain" /><span><b aria-hidden="true">☂</b>Rain</span></label><label><input type="radio" name="weather" value="snow" /><span><b aria-hidden="true">❄</b>Snow</span></label><label><input type="radio" name="weather" value="mist" /><span><b aria-hidden="true">≋</b>Mist</span></label></div></fieldset>
+        <div class="time-label"><label for="scene-hour">Time of day</label><output id="hour-output" for="scene-hour">16:00</output></div><input id="scene-hour" type="range" min="0" max="23" step="1" value="16" />
+        <div class="time-markers" aria-hidden="true"><span>Midnight</span><span>Noon</span><span>Night</span></div>
+        <p id="weather-summary" class="weather-summary">Clear skies at 16:00</p>
+        <button type="submit" class="primary-button">Apply scene</button>
+        <button type="button" id="return-local" class="text-button">Return to local conditions</button>
+      </form>
+      <p class="dialog-footer">This review selects a weather target and previews lighting. Rain, snow and wind animation come later.</p>
+    </dialog>
+  </body>
+</html>

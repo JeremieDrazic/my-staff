@@ -63,10 +63,15 @@ The repository's own conventions win wherever they say more than this. Where the
 - the **anatomy diagram** — a static SVG in the component's folder, drawn in the system's own
   tokens, parts numbered, **each number matching exactly a slot, sub-component or prop name in the
   code**. Never a screenshot of the component, which rots invisibly;
-- a test beside the file for what a browser cannot answer better.
+- a test beside the file for the things a browser answers no better than jsdom does: a condition,
+  a derived value, which callback was called, a refusal. Focus, hover, a portal, a media query and
+  an animation go in a story's `play` instead, because only a real browser answers those honestly.
 
 Run [react-component-evidence](references/react-component-evidence.md) over what you produced, and
-[react-component-api](references/react-component-api.md) over the contract you are offering.
+[react-component-api](references/react-component-api.md) over the contract you are offering. If the
+component takes data or has more than one state, [react-component-resilience](references/react-component-resilience.md)
+decides what counts as the four states and what real content does to the layout — both of which are
+built, not reviewed in afterwards.
 
 ## 4. The accessibility work that is yours, not a reviewer's
 
@@ -93,6 +98,11 @@ was assumed, what was left, what you saw elsewhere, and `Learned`.
 
 Add one line it does not carry: **the exemplar you imitated**, or the fact that there was none.
 A reviewer reading the report can then tell an inconsistency from a deliberate departure.
+
+**That line survives into a `Blocked` return too**, even though nothing was imitated yet: whoever
+answers the question usually needs to know which file fixes the vocabulary the question is about.
+Nothing else from the report does — a blocked return carries no gates, no checklists and no
+`Learned`, because none of them has anything to describe.
 
 ## What makes a component build fail
 

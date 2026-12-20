@@ -11,7 +11,7 @@ for you. This repository is both — a set of roles that do the work, and someth
 while doing it.
 
 <!-- staff:stats -->
-**7** skills · **0** roles · **9** checklists · **1** of 3 domains ready
+**7** skills · **0** roles · **10** checklists · **1** of 3 domains ready
 <!-- /staff:stats -->
 
 ## Install

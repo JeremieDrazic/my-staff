@@ -145,6 +145,11 @@ function validateSkill(domain, skill, schemas, add) {
   for (const name of skill.data.metadata?.checklists ?? []) {
     if (!domain.checklists.some((checklist) => checklist.name === name)) {
       add('error', 'skill/unknown-checklist', where, `Declares checklist "${name}", which this domain does not have.`)
+      continue
+    }
+    // `staff sync` copies it in, but a copy no step links is a file nobody opens.
+    if (!withoutCode(skill.raw).includes(`references/${name}.md`)) {
+      add('error', 'skill/unlinked-checklist', where, `Declares checklist "${name}" but the body never links references/${name}.md, so no step ever opens it. Link it from the step that needs it, or stop declaring it.`)
     }
   }
 
