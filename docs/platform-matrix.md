@@ -4,7 +4,7 @@ The distinction this file exists for: **verified** means someone ran it on a mac
 it work. **Documented** means the vendor's documentation says so and nobody here has run it yet.
 The README never promises anything from the second column.
 
-Last updated 2026-10-31.
+Last updated 2026-12-20.
 
 ## Install channels
 
@@ -13,6 +13,7 @@ Last updated 2026-10-31.
 | `claude plugin validate` on the marketplace and on a domain | **verified** | `✔ Validation passed` for both. One warning about a missing plugin icon, which only affects a submission to Anthropic's directory. |
 | `skills` CLI from a local checkout | **verified** | `npx skills@latest add <checkout> --agent claude-code` installed `write-a-skill` into `.claude/skills/`, byte-identical to the source, including `references/` and the generated checklist copies. |
 | `skills` CLI into Codex (`.agents/skills/`, `~/.agents/skills/`) | documented | Codex reads `.agents/skills` from the working directory up to the repository root, plus `~/.agents/skills`, and follows symlinked skill directories. |
+| A skill discovered by Codex | **verified** | 2026-12-20, Codex 0.179.0, a skill directory placed under an isolated `CODEX_HOME`: `codex debug prompt-input` listed the skill root and `release-notes: (file: r0/release-notes/SKILL.md)`. No model call. Descriptions render empty for every skill in that output, OpenAI's own included — an artefact of `debug prompt-input`, not of the package. **This is the only platform claim in this repository verified outside Claude Code.** |
 | Claude Code plugin install from a hosted marketplace | documented | Validated locally; not yet installed from GitHub, because the repository is not pushed. |
 | claude.ai skill upload | **partly verified** | `staff build claude-ai` produces the zip and strips the non-spec keys, checked by a test that unpacks the archive. The upload itself has not been performed. |
 | ChatGPT project instructions | **partly verified** | `staff build chatgpt` produces the packs with a token estimate. Pasting one into a Project has not been done. |
@@ -28,3 +29,10 @@ Its first group is verified by the build tests; the Codex column is documented.
 
 Run the thing, then edit the row. A row moved from documented to verified in the same commit as
 a `staff build` change is the normal shape of a pull request here.
+
+**An install does not have to leave your own configuration alone to be real.** Most agents read
+their home from the environment, so an isolated one — `CODEX_HOME=./scratch/home`, a temporary
+`--config` — installs and lists a skill without touching anything of yours. The Codex row above
+cost two commands. There is no reason for a row in this file to stay `documented` when the agent
+is installable on this machine; what stays documented is what needs an account somebody has to log
+into.

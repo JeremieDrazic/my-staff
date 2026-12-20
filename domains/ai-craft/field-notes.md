@@ -156,3 +156,38 @@ in the report saying which of the two is being relied on.
 **What is still owed.** `staff validate <path>`, so an installed role or skill can be checked where
 it lives. Until that exists, the repository's own law one is weaker outside the repository than
 inside it, and this note is the record of knowing that.
+
+## 2026-12-20 — "declare, don't strip" was a rule, and should have been a judgement
+
+**What happened.** All three skills passed their first real runs. The auditor ran the trigger test
+rather than reasoning about it and reported against its own prior. The role-writer ran its role
+against the adversarial migration already in the repository and was corrected twice by what came
+back. The porter kept a Claude Code key behind a declaration, wrote three refusal paths into its
+build and tested that each one fires, and **installed the skill on Codex under an isolated
+`CODEX_HOME`, watching it be discovered** — the first platform claim in this repository verified
+anywhere other than Claude Code, at a cost of two commands.
+
+Then the porter produced a better version of this domain's own rule. `port-a-skill` said: a key
+that is load-bearing is kept and declared, rather than stripped. Its reply: *"'Declare, don't
+strip' is not a blanket rule — it is per feature."* Command injection is worth keeping behind a
+declaration, because deleting it costs a tool call on the platform that already worked. The
+plugin-root variable is worth deleting outright, because a relative path said in words is equal on
+Claude Code and better everywhere else. **The same advice pointed opposite ways for the two
+features the skill names in one breath**, and nothing in it said to decide them separately.
+
+**Why nothing caught it.** The rule was written from a baseline that had stripped everything, so
+the correction pointed one way. Nobody had asked what the rule does to a feature where stripping is
+the better answer.
+
+**What came out of it.** The judgement is now per feature, in the run's own words, with the test
+stated: decide each on what deleting it costs the platform that already worked. Plus the questions
+the rule never answered — what value `compatibility` takes (the platforms whose material the
+*source* carries, not the ones it runs on), whether derived packages keep it (no), and why routing
+a key through `metadata` to dodge the declaration hides a dependency where nothing checks.
+
+Two contradictions from the same report, both across files: `port-a-skill` said stripping
+`allowed-tools` is a way ports fail, while `skill-quality` marked the key absent unless the skill
+runs unattended — the rule is about not *adding* one, never about removing one, and it now says so.
+And `craft:builder-contract` had nothing to say about a repository with **no** gates at all, where
+three lines reading `no script` look like evasion; the run invented three gates of its own, called
+that its most consequential unguided decision, and was right.

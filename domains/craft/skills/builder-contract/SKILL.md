@@ -146,6 +146,12 @@ green `DoD` in the same report is the shape of a build that answered the wrong q
 correct line for work that deliberately leaves a build red; a template that only ever reads `✓`
 teaches the opposite. Quote the output either way.
 
+**A repository with no gates at all is not a repository with nothing to report.** Three lines
+reading `no script` look like evasion and say nothing. Name what you did run instead — the build
+and its refusals, an install that worked, a fixture that failed before and passes now — and say
+plainly that these are the gates you chose because none existed. One measured run made exactly that
+call and flagged it as its most consequential unguided decision; it was the right one.
+
 **A gate the repository does not have is reported as `no script`, not as a failure.** And a gate
 that exists but **cannot reach what you built** — a validator that only walks its own repository,
 a test runner that does not see a target project — is `not run`, with the reason, which is a third

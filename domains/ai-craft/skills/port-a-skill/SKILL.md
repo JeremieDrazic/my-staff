@@ -44,11 +44,22 @@ So the question for each key is not "can I live without it" but **"is it load-be
 
 - not load-bearing → delete it. `user-invocable` adds nothing in Claude Code, where a skill is
   already invocable, and costs the upload;
-- load-bearing → keep it, declare `compatibility`, and let the derived build strip it.
+- load-bearing → keep it, declare `compatibility: [claude-code]`, and let the derived build strip
+  it. The value names the platforms whose material the **source** carries, not the platforms the
+  skill runs on — a skill meant for four platforms still declares `claude-code` if it holds one
+  Claude Code feature. The derived packages drop the key, because they no longer carry that
+  material.
 
-The measured run rewrote the source to drop a Claude Code feature everywhere, and named that as the
-decision most likely to matter: the skill became one step slower on the platform it was already
-working on. Declaring would have kept both.
+**This is a judgement per feature, not a rule.** One measured run put it better than this skill
+first did: command injection is worth keeping behind a declaration, because deleting it costs a
+tool call on the platform that already worked; the plugin-root variable is worth deleting outright,
+because a relative path said in words is equal on Claude Code and better everywhere else. The same
+advice points opposite ways for the two features it names in one breath. Decide each on what
+deleting it costs the platform that already worked.
+
+**Do not route a key through `metadata` to dodge the question.** `metadata` travels and is where
+information the skill itself needs goes; putting `model` in it to avoid declaring `compatibility`
+hides a Claude Code dependency somewhere nothing checks.
 
 ## What the body does, platform by platform
 
@@ -80,6 +91,19 @@ build unaided and said the machinery pays off at the second skill.
 In this repository that build is `staff build <target>`; elsewhere it is a script that lives beside
 the source. Either way the derived files are generated and say so, and nothing edits them by hand.
 
+**A step that differs by platform is written as explicit alternatives in the source**, marked and
+selected by the build — never rewritten by a pattern match. A measured run chose exactly that and
+said why: the whole premise of a port is that these failures are silent, and a regex that rewrites
+a step produces a silently wrong step the first time somebody rewords it. The cost is a source that
+is less pleasant to read and that nothing installs directly, including on the platform it came
+from. Pay it.
+
+**The build refuses rather than warns.** It refuses undeclared Claude-Code-only material, it
+refuses a feature that survived into a package where it does nothing, and it refuses a target with
+no alternative written for it — because a step that silently vanishes from one package is the
+failure this whole skill is about. That same run reported writing those refusals, and testing that
+they fire, as something it would not have done unaided.
+
 ## Say how you know, and when
 
 A platform claim has a shelf life, and the measured run was the only honest thing in its own
@@ -95,8 +119,18 @@ untested upload costs more than one that promises nothing.
 
 Run the portability section of [skill-quality](references/skill-quality.md) over the result, and
 then install it, on at least one platform other than the one it already worked on. The matrix above
-is what the documentation and this repository's own runs say; the only thing that settles a port is
-the skill loading somewhere it did not before.
+is what documentation and this repository's own runs say; the only thing that settles a port is the
+skill loading somewhere it did not before.
+
+**An install does not have to leave the working directory.** Most agents take their home from the
+environment, so an isolated one — `CODEX_HOME=./scratch/home`, a temporary `--config` — installs
+and lists the skill without touching anything of the user's. One measured run reached Codex that
+way and confirmed the skill was discovered; it is the only platform claim in this repository
+verified outside Claude Code, and it cost two commands.
+
+Then record it where platform claims live: in this repository, `docs/platform-matrix.md`, which
+separates what was tried from what was only read about. Elsewhere, the header of the build script —
+the place the claims actually act.
 
 ## What makes a port fail
 

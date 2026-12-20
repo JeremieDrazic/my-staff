@@ -9,7 +9,10 @@ Default is spec-pure. Departing from it is allowed, declared, and paid for by a 
       variables) without declaring `compatibility: [claude-code]`. The failure is otherwise
       invisible: the skill loads and quietly skips a step.
 - [ ] **P0** `name` equals the directory name. Both are kebab-case.
-- [ ] **P1** `allowed-tools` is absent unless the skill must run unattended. A grant wide
+- [ ] **P1** `allowed-tools` is absent unless the skill must run unattended — **or it is already
+      there**, in which case it stays: the key travels, so a port never strips it, and a grant that
+      exists and is correct is a constraint nobody has to re-earn. The rule is about not adding
+      one, never about removing one. A grant wide
       enough to run the skill's own script is unconstrained in all but name, and one drawn too
       tight blocks a step silently. When it is present it is constrained — `Bash(git diff *)`,
       never bare `Bash` — and every step has been run under it.
