@@ -10,9 +10,11 @@ import { getIndexResults, groupIndexResults } from './catalog-pilot.mjs';
 
 test('editorial index searches its visible task titles and preserves readiness filters', async () => {
   const skills = await readCatalog();
-  const results = getIndexResults(skills, { query: 'make component', domain: 'all', status: 'draft' });
+  const componentStatus = skills.find(skill => skill.name === 'adopt-component-rules').status;
+  const otherStatus = componentStatus === 'ready' ? 'draft' : 'ready';
+  const results = getIndexResults(skills, { query: 'make component', domain: 'all', status: componentStatus });
   assert.ok(results.some(skill => skill.name === 'adopt-component-rules'));
-  assert.deepEqual(getIndexResults(skills, { query: 'make component', domain: 'all', status: 'ready' }), []);
+  assert.deepEqual(getIndexResults(skills, { query: 'make component', domain: 'frontend', status: otherStatus }), []);
   assert.equal(getIndexResults(skills, { query: '', domain: 'all', status: 'all' })[0].name, 'delegate-a-task');
   const groups = groupIndexResults(skills);
   assert.deepEqual(groups.flatMap(group => group.entries).map(skill => skill.name).sort(), skills.map(skill => skill.name).sort());
@@ -40,10 +42,12 @@ test('catalog derives readiness and installation from the actual source domain',
 
 test('query terms, domain and readiness narrow results together', async () => {
   const skills = await readCatalog();
-  const matching = filterSkills(skills, { query: '  REACT component ', domain: 'frontend', status: 'draft' });
+  const frontendStatus = skills.find(skill => skill.domain === 'frontend').status;
+  const otherStatus = frontendStatus === 'ready' ? 'draft' : 'ready';
+  const matching = filterSkills(skills, { query: '  REACT component ', domain: 'frontend', status: frontendStatus });
   assert.ok(matching.length > 0);
-  assert.ok(matching.every(skill => skill.domain === 'frontend' && skill.status === 'draft'));
-  assert.deepEqual(filterSkills(skills, { query: 'react', domain: 'frontend', status: 'ready' }), []);
+  assert.ok(matching.every(skill => skill.domain === 'frontend' && skill.status === frontendStatus));
+  assert.deepEqual(filterSkills(skills, { query: 'react', domain: 'frontend', status: otherStatus }), []);
   assert.deepEqual(filterSkills(skills, { query: 'no-such-task-59718' }), []);
   assert.equal(filterSkills(skills).length, skills.length);
   assert.equal(filterSkills(skills, { query: 'delegate' })[0].name, 'delegate-a-task');

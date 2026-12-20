@@ -11,6 +11,12 @@ change of accepted source artwork.
 by the user after reviewing the catalog and skill-detail studies. It is the single
 current reference for the library composition, framing and layer overlap.
 
+For browser rendering, [library-render.png](library-render.png) is an unchanged
+copy of the existing 1586×992 original in study 08. It depicts the same chosen
+illustration before it was captured in the supplied 1222×780 screenshot. Rendering
+uses the original to avoid enlarging the lower-resolution upload. Both files are
+fingerprinted and preserved; no replacement illustration was generated.
+
 The user explicitly requested reuse of this image rather than regenerating the
 room for each page. Preserve the shelves, arches, window, owl, lamps, lighting and
 camera position across library pages. The lamps slightly overlap the upper corners

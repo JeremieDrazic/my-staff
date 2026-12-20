@@ -216,3 +216,22 @@ test('a cross-domain reference that resolves to nothing is reported', () => {
   assert.ok(found.includes('skill/dangling-reference'), 'the missing skill is reported')
   assert.equal(found.filter((code) => code === 'skill/dangling-reference').length, 1, '`path:line` is a location, not a reference')
 })
+
+/** A skill whose job is to spot a platform feature has to be able to spell it. */
+test('a platform feature named behind a waiver is documented, not used', () => {
+  const used = {
+    'domains/craft/domain.json': domainManifest('craft'),
+    'domains/craft/skills/do-a-thing/SKILL.md': skillFile('do-a-thing', {
+      body: 'Read the template at ${CLAUDE_PLUGIN_ROOT}/references/x.md.\n',
+    }),
+  }
+  assert.ok(errors(used).includes('skill/undeclared-body-feature'))
+
+  const documented = {
+    ...used,
+    'domains/craft/skills/do-a-thing/SKILL.md': skillFile('do-a-thing', {
+      body: 'The variable ${CLAUDE_PLUGIN_ROOT} does nothing elsewhere <!-- example-only -->.\n',
+    }),
+  }
+  assert.ok(!errors(documented).includes('skill/undeclared-body-feature'))
+})

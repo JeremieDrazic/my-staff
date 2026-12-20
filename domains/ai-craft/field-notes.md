@@ -91,3 +91,40 @@ look at a button with two props.
 and the three levels of disclosure in `02-body.md`. The first answer — split the checklist by
 section so a skill loads only what a diff touches — was withdrawn on 2026-11-08: the sections
 were not reachable. A checklist is now budgeted whole, and an oversized one becomes two.
+
+## 2026-12-20 — three baselines, and only one kind of gap
+
+**What happened.** Three tasks were measured before writing the skills for them: audit an
+unreviewed skill, write a role that gates migrations, and port a Claude Code skill to three other
+platforms. All three unaided runs were strong.
+
+The auditor found sixteen real problems, including a contradiction buried between a body and its
+reference, and answered the question it was asked — *"Verdict: no, not yet"* — then went further
+and recommended killing the skill outright if the two lines in `references/` were all the team
+actually knew. The role-writer made its gate read-only by choice, with the reason stated, loaded
+the repository's existing skill instead of restating it, and widened its own lock test after
+reading the role against an adversarial fixture. The porter found all four planted breakages plus
+two bugs nobody had planted, derived rather than forked, and reported its own confidence more
+precisely than most documentation — naming its knowledge cutoff against the current date and
+marking its weakest claim a guess.
+
+**What they could not do, and it is one thing.** They did not know the facts. The auditor flagged
+three Claude Code frontmatter keys for *cost* and *interface* reasons and hedged on a third,
+never reaching the mechanical consequence: those keys make a claude.ai upload fail outright. The
+porter said it plainly — *"claude.ai rejecting unknown frontmatter keys: I do not know. I stripped
+them defensively rather than find out"* — and in stripping defensively surrendered two keys that
+do travel, `allowed-tools` and `metadata`, losing a read-only constraint for nothing.
+
+**Why nothing caught it.** Nothing had separated what an agent reasons from what an agent has to
+be told. Judgement, structure and self-criticism were never the gap; a verified table of six keys
+was, and no amount of care recovers a fact.
+
+**What came out of it.** `review-a-skill`, `write-an-agent` and `port-a-skill`, each short, each
+carrying the verified half and almost nothing else — plus `compatibility` as the answer to the
+framing all three missed: a skill does not have to choose between portable and powerful. It
+declares, and a build step pays.
+
+One thing recurred across all three, as it has in `craft` and `frontend`: **every one of them
+invented its own severity or verdict vocabulary.** Four baselines, four scales, four tasks. It is
+the single most reliably reproduced failure measured in this repository, and it is why every role
+and every review skill here loads a contract before it does anything else.

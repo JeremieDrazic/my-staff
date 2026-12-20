@@ -60,7 +60,7 @@
 }
 
 .catalog-pilot[data-layout="chapters"] .index-heading h1 {
-  font-size: clamp(32px, 2.85cqw, 46px);
+  font-size: clamp(32px, 2.6cqw, 42px);
   font-weight: 600;
 }
 
@@ -69,7 +69,7 @@
 }
 
 .catalog-pilot[data-layout="chapters"] .index-rule {
-  margin: 8px 0 16px;
+  margin: 8px 0 10px;
 }
 
 .catalog-pilot[data-layout="chapters"] .index-mobile-subject {
@@ -83,7 +83,7 @@
 }
 
 .catalog-pilot[data-layout="chapters"] .index-count-line {
-  min-height: 24px;
+  min-height: 20px;
   padding-top: 6px;
 }
 
@@ -147,7 +147,7 @@
 }
 
 .catalog-pilot[data-layout="chapters"] .index-entry {
-  padding: 10px 0 4px;
+  padding: 8px 0 3px;
   border: 0;
 }
 
@@ -162,7 +162,7 @@
 .catalog-pilot[data-layout="chapters"] .index-entry p {
   font-size: .88em;
   line-height: 1.4;
-  margin: 4px 0;
+  margin: 3px 0;
 }
 
 .catalog-pilot[data-layout="chapters"] .index-entry > small {

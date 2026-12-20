@@ -17,7 +17,10 @@ claude plugin marketplace add jeremiedrazic/my-staff && claude plugin install ai
 
 | Skill | When to use it |
 | :- | :- |
+| [`port-a-skill`](skills/port-a-skill/SKILL.md) | Make a skill that works in one agent work in the others — which frontmatter keys survive, which body features silently do nothing, and what each one degrades to. Use when a skill has to run on claude.ai, Codex or ChatGPT as well, when an upload is rejected, or when a step quietly does nothing on another platform. Not for writing the skill, which is write-a-skill; not for auditing one, which is review-a-skill. |
+| [`review-a-skill`](skills/review-a-skill/SKILL.md) | Audit an agent skill somebody else wrote — whether it triggers, what it costs, whether it survives the other platforms, and whether anything proves it works. Use when a skill has never been looked at, when one is ignored or loads too much, or before publishing one anywhere other people install from. Not for writing or rewriting one, which is write-a-skill; not for making a working skill run on another platform, which is port-a-skill. |
 | [`write-a-skill`](skills/write-a-skill/SKILL.md) | Write a new agent skill, or rewrite one that never triggers. Use when the user wants to turn a repeated piece of work into something an agent can load on its own — a review pass, a build procedure, a study method — or when an existing skill is ignored, loads too much, or only works on one platform. Not for writing a role that gets delegated a task; that is write-an-agent. |
+| [`write-an-agent`](skills/write-an-agent/SKILL.md) | Write a role an agent is handed a task as — a reviewer, a builder or an advisor — where the tools it holds are the contract rather than a promise in prose. Use when work is being delegated to a subagent, when a role keeps doing more than it was asked, or when two copies of the same role have drifted apart. Not for writing a procedure anybody follows, which is write-a-skill; not for the brief handed to the role, which is craft:delegate-a-task. |
 
 ## Checklists
 

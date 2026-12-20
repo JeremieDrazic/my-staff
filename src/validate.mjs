@@ -15,6 +15,13 @@ const SKILL_TOKEN_WARN = 3500
 const CHECKLIST_TOKEN_BUDGET = 6000
 const CHECKLIST_TOKEN_WARN = 4000
 
+/**
+ * A line that names a platform feature in order to warn about it is documenting it,
+ * not using it — the same waiver the safety checks already honour, in the same words.
+ * A skill whose job is to spot these has to be able to spell them.
+ */
+const DOCUMENTED = /\b(?:staff-allow|never-run|example-only)\b/
+
 /** Body features that work in Claude Code and silently do nothing anywhere else. */
 const CLAUDE_CODE_BODY = [
   { pattern: /!`[^`]+`/, what: 'command injection (!`…`)' },
@@ -129,8 +136,13 @@ function validateSkill(domain, skill, schemas, add) {
   if (extras.length > 0 && !declared.has('claude-code')) {
     add('error', 'skill/undeclared-extras', where, `Uses Claude Code keys (${extras.join(', ')}) that a claude.ai upload refuses. Add "claude-code" to compatibility.`)
   }
+  const undocumented = skill.body
+    .split('\n')
+    .filter((line) => !DOCUMENTED.test(line))
+    .join('\n')
+
   for (const { pattern, what } of CLAUDE_CODE_BODY) {
-    if (pattern.test(skill.body) && !declared.has('claude-code')) {
+    if (pattern.test(undocumented) && !declared.has('claude-code')) {
       add('error', 'skill/undeclared-body-feature', where, `Body uses ${what}, which does nothing outside Claude Code. Add "claude-code" to compatibility.`)
     }
   }

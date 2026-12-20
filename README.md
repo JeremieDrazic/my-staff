@@ -11,7 +11,7 @@ for you. This repository is both — a set of roles that do the work, and someth
 while doing it.
 
 <!-- staff:stats -->
-**8** skills · **0** roles · **10** checklists · **2** of 3 domains ready
+**11** skills · **0** roles · **10** checklists · **2** of 3 domains ready
 <!-- /staff:stats -->
 
 ## Install
@@ -46,7 +46,7 @@ lying about what it is.
 
 | Domain | What it covers | Skills | Roles | Status |
 | :- | :- | -: | -: | :- |
-| `ai-craft` | Building the tooling itself: writing a skill, a role or an eval, auditing one, and making it work on every platform. | 1 | 0 | `draft` |
+| `ai-craft` | Building the tooling itself: writing a skill, a role or an eval, auditing one, and making it work on every platform. | 4 | 0 | `draft` |
 
 ### Engineering
 

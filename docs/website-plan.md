@@ -251,6 +251,14 @@ Run the repository's `pnpm check` for integration, alongside website-specific ch
 
 ## Next step
 
+The user found the first index change too subtle and the background blurry.
+The [current comparison](../site/art/direction/review/layout-comparison.md) introduces
+a chapter layout across two columns, removes the sidebar and offers Before/Chapters
+at the same scale. The browser now uses the existing higher-resolution original
+of the same chosen library artwork; the uploaded reference remains untouched.
+Modal backdrop blur is removed and paired captures are lossless PNGs. This is a
+new proposal awaiting review, not a confirmed final direction.
+
 The user clarified that a grimoire structure should remain contemporary and restrained,
 without a kitschy 1990s game interface. A new
 [HTML catalog pilot](../site/art/direction/review/index-design.md) explores an editorial

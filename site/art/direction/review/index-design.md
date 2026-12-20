@@ -3,6 +3,10 @@
 Status: a new browser proposal, not yet approved. The user agreed that the grimoire
 could structure the interface and explicitly excluded a kitschy 1990s game look.
 
+The user subsequently found this change too subtle and the background blurry.
+The [chapter comparison](layout-comparison.md) supersedes this as the current
+proposal; this sidebar version remains available through the Before control.
+
 The current pilot is available at [Library](http://127.0.0.1:4321/?scene=library).
 It uses the original sans-serif family and the accepted ivory, navy and muted blue
 palette. The book reference comes through hierarchy, a subject margin, fine rules

@@ -4,9 +4,11 @@ A dependency-light design review of the remaining interface states, using the
 exact approved intro and library images. This is a review artifact before Astro
 implementation, not a production application or finished scene renderer.
 
-The latest [restrained grimoire index proposal](index-design.md) opens directly at
-[Library](http://127.0.0.1:4321/?scene=library). It is an HTML catalog on the fixed
-reference, with subject navigation, an inline search and actual source content.
+The latest [chapter layout and sharpness correction](layout-comparison.md) opens
+at [Library](http://127.0.0.1:4321/?scene=library). Before/Chapters compares the
+previous sidebar layout with a two-column chapter layout on the same artwork.
+Both are actual HTML catalogs using live repository content. The previous
+[editorial index](index-design.md) remains accessible through Before.
 
 ## Run
 
@@ -101,6 +103,12 @@ scroll widths matched. The browser reported no console warnings or errors during
 the final desktop review. These are targeted checks, not a full accessibility audit.
 
 ## Captures
+
+- [Current chapter layout, PNG](screenshots/layout-chapters.png)
+- [Previous layout at the same scale, PNG](screenshots/layout-before.png)
+- [Current mobile chapter layout, PNG](screenshots/layout-chapters-mobile.png)
+
+Earlier compressed captures and index proposal:
 
 - [Current index proposal, desktop](screenshots/index-editorial-desktop.jpg)
 - [Current index proposal, mobile](screenshots/index-editorial-mobile.jpg)
