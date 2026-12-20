@@ -1,0 +1,224 @@
+.stage[data-scene="library"] {
+  width: min(100%, 1586px);
+}
+
+.stage[data-scene="library"] > #reference,
+.library-foreground img {
+  image-rendering: pixelated;
+}
+
+.catalog-pilot {
+  left: 17%;
+  top: 13.5%;
+  width: 67.2%;
+  height: 80.1%;
+}
+
+.foreground-left {
+  clip-path: polygon(17.8% 12.8%,20.1% 12.8%,19.9% 15.7%,19.3% 16.2%,19.1% 17.4%,18.75% 16.1%,18.1% 15.8%);
+}
+
+.foreground-right {
+  clip-path: polygon(82.7% 12.8%,84.8% 12.8%,84.6% 15.8%,84.1% 16.2%,83.8% 17.4%,83.4% 16.1%,82.9% 15.7%);
+}
+
+.paper-dialog::backdrop {
+  backdrop-filter: none;
+}
+
+.layout-comparison {
+  display: flex;
+  gap: 18px;
+  padding-left: 24px;
+  border-left: 1px solid #d5dfe8;
+}
+
+.layout-comparison button {
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  color: #60758b;
+}
+
+.layout-comparison button[aria-pressed="true"] {
+  color: #142747;
+  border-bottom-color: #6a92b9;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-layout {
+  display: block;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-margin {
+  display: none;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-main {
+  height: 100%;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-heading h1 {
+  font-size: clamp(32px, 2.85cqw, 46px);
+  font-weight: 600;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-heading p {
+  margin-bottom: 12px;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-rule {
+  margin: 8px 0 16px;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-mobile-subject {
+  display: block;
+  max-width: 180px;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-tools {
+  gap: 26px;
+  padding-bottom: 6px;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-count-line {
+  min-height: 24px;
+  padding-top: 6px;
+}
+
+.chapter-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(30px, 3cqw, 48px);
+  padding: 4px 0 0;
+}
+
+.chapter-grid::before {
+  content: "";
+  position: absolute;
+  width: 1px;
+  left: 50%;
+  top: 15px;
+  bottom: 10px;
+  background: linear-gradient(transparent, #6a92b933 12%, #6a92b933 85%, transparent);
+}
+
+.chapter-grid.single-chapter {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 70ch;
+}
+
+.single-chapter::before {
+  display: none;
+}
+
+.chapter-column {
+  min-width: 0;
+}
+
+.skill-chapter {
+  margin: 0 0 16px;
+}
+
+.skill-chapter > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #6a92b96b;
+}
+
+.skill-chapter h2 {
+  font-size: 1.05em;
+  line-height: 1.3;
+  letter-spacing: -.025em;
+  margin: 0;
+  font-weight: 600;
+  color: #466d94;
+}
+
+.skill-chapter > header small {
+  font-size: .73em;
+  color: #6b7c8f;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-entry {
+  padding: 10px 0 4px;
+  border: 0;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-entry strong {
+  font-size: 1.12em;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-entry-top > small {
+  display: none;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-entry p {
+  font-size: .88em;
+  line-height: 1.4;
+  margin: 4px 0;
+}
+
+.catalog-pilot[data-layout="chapters"] .index-entry > small {
+  font-size: .74em;
+  color: #7d8b98;
+}
+
+@media (max-width: 1000px) {
+  .review-bar {
+    gap: 18px;
+  }
+
+  .reference-note {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .catalog-pilot {
+    inset: auto;
+    width: calc(100% - 24px);
+    height: auto;
+  }
+
+  .layout-comparison {
+    border-left: 0;
+    padding-left: 0;
+    gap: 18px;
+  }
+
+  .chapter-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .chapter-grid::before {
+    display: none;
+  }
+
+  .catalog-pilot[data-layout="chapters"] .index-tools {
+    gap: 4px 16px;
+  }
+
+  .catalog-pilot[data-layout="chapters"] .index-mobile-subject {
+    max-width: none;
+  }
+
+  .skill-chapter {
+    margin-bottom: 28px;
+  }
+
+  .catalog-pilot[data-layout="chapters"] .index-entry {
+    padding: 17px 0 7px;
+  }
+
+  .catalog-pilot[data-layout="chapters"] .index-entry p {
+    font-size: 15px;
+  }
+}

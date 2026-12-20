@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { readCatalog } from './catalog.mjs';
 import { describeWeather, filterSkills, isNight } from './model.mjs';
 import { createReviewServer } from './server.mjs';
-import { getIndexResults } from './catalog-pilot.mjs';
+import { getIndexResults, groupIndexResults } from './catalog-pilot.mjs';
 
 test('editorial index searches its visible task titles and preserves readiness filters', async () => {
   const skills = await readCatalog();
@@ -14,6 +14,9 @@ test('editorial index searches its visible task titles and preserves readiness f
   assert.ok(results.some(skill => skill.name === 'adopt-component-rules'));
   assert.deepEqual(getIndexResults(skills, { query: 'make component', domain: 'all', status: 'ready' }), []);
   assert.equal(getIndexResults(skills, { query: '', domain: 'all', status: 'all' })[0].name, 'delegate-a-task');
+  const groups = groupIndexResults(skills);
+  assert.deepEqual(groups.flatMap(group => group.entries).map(skill => skill.name).sort(), skills.map(skill => skill.name).sort());
+  assert.ok(groups.every(group => group.entries.every(skill => skill.domain === group.domain && skill.status === group.status)));
 });
 
 test('approved reference fingerprints stay unchanged', async () => {
@@ -64,7 +67,7 @@ test('review serves canonical image bytes and keeps the repository outside stati
   const page = await fetch(origin);
   assert.equal(page.status, 200);
   assert.match(await page.text(), /Interface review/);
-  for (const image of ['intro-approved.png', 'library-approved.png']) {
+  for (const image of ['intro-approved.png', 'library-approved.png', 'library-render.png']) {
     const response = await fetch(`${origin}/references/${image}`);
     assert.equal(response.status, 200);
     assert.deepEqual(Buffer.from(await response.arrayBuffer()), await readFile(new URL(`../references/${image}`, import.meta.url)));

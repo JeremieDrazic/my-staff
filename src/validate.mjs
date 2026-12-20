@@ -25,6 +25,13 @@ const CLAUDE_CODE_BODY = [
 const LINK = /\[[^\]]*\]\((?!https?:|mailto:|#)([^)\s]+)\)/g
 
 /**
+ * A cross-domain reference, written `domain:skill` in backticks and nothing else.
+ * The skill half must carry a hyphen: it is what tells `craft:rule-to-lint` apart
+ * from `path:line`, and every skill in this repository is named in several words.
+ */
+const CROSS_REF = /`([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:-[a-z0-9]+)+)`/g
+
+/**
  * A path inside a fenced block or inline code is documentation, not a link.
  * Blanking those spans keeps the link check honest on prose only.
  */
@@ -52,9 +59,14 @@ export function validateRepo(repo) {
 
   if (repo.domains.length === 0) add('warn', 'repo/no-domains', 'domains/', 'No domain yet.')
 
+  const known = new Set(
+    repo.domains.flatMap((domain) => domain.skills.map((skill) => `${domain.name}:${skill.name}`))
+  )
+
   for (const domain of repo.domains) {
     validateDomain(domain, schemas, add)
     for (const skill of domain.skills) validateSkill(domain, skill, schemas, add)
+    for (const skill of domain.skills) validateCrossRefs(domain, skill, known, add)
     for (const agent of domain.agents) validateAgent(domain, agent, schemas, add)
     for (const checklist of domain.checklists) validateChecklist(domain, checklist, add)
 
@@ -184,6 +196,23 @@ function validateAgent(domain, agent, schemas, add) {
   }
   if (agent.shape === 'builder' && !/##\s*Learned/i.test(agent.body)) {
     add('warn', 'agent/no-learned-section', where, 'A builder owes a Learned section in its report. Say so in the role, or rely on the contract and reference it.')
+  }
+}
+
+/**
+ * Reuse between domains happens by skill name, so a name that resolves to nothing
+ * sends a reader looking for a file that is not there — and tells an agent its own
+ * judgement was the wrong input while handing the decision back to it.
+ */
+function validateCrossRefs(domain, skill, known, add) {
+  const where = `domains/${domain.name}/skills/${skill.name}/SKILL.md`
+  const seen = new Set()
+  for (const match of skill.raw.matchAll(CROSS_REF)) {
+    const [reference] = match
+    const name = reference.slice(1, -1)
+    if (seen.has(name) || known.has(name)) continue
+    seen.add(name)
+    add('warn', 'skill/dangling-reference', where, `Points at \`${name}\`, which does not exist in this repository. Write what to do when it is absent, or stop naming it.`)
   }
 }
 

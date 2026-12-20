@@ -31,7 +31,11 @@ task plainly includes?**
 
 Both halves matter. Read literally, the first half alone condemns every brief ever written: some
 unstated edge case always exists. The second half is the threshold — the fork has to sit on the
-ordinary path of the work, not in a corner the brief never implies. A flat discount on an invoice
+ordinary path of the work, not in a corner the brief never implies.
+
+And the test is about **what the work must do, never how you do it.** Which library, which file
+layout, which of two tools: those are yours, decided and declared. A question only becomes a
+stopping question when two readings change what the finished work *is*. A flat discount on an invoice
 you are asked to total is on that path. A non-finite quantity is not.
 
 If yes, stop. Return the question and build nothing. Do not pick the likelier reading, and do not
@@ -137,6 +141,10 @@ Seen     · <what is wrong elsewhere, not touched>
 
 `Assumed` is empty whenever the stopping rule was applied properly. A non-empty `Assumed` and a
 green `DoD` in the same report is the shape of a build that answered the wrong question.
+
+**A red gate is a result, not a failure of the report.** `lint ✗ — 8 findings, expected` is the
+correct line for work that deliberately leaves a build red; a template that only ever reads `✓`
+teaches the opposite. Quote the output either way.
 
 **A gate the repository does not have is reported as `no script`, not as a failure.** A small
 repository with only a test command has one gate, and a line reading `typecheck ✗` about a command

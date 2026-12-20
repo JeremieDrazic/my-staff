@@ -204,3 +204,15 @@ test('a declared checklist the body never links is refused', () => {
   }
   assert.ok(!errors(linked).includes('skill/unlinked-checklist'))
 })
+
+/** Reuse happens by skill name, so a name resolving to nothing sends a reader nowhere. */
+test('a cross-domain reference that resolves to nothing is reported', () => {
+  const found = warnings({
+    'domains/craft/domain.json': domainManifest('craft'),
+    'domains/craft/skills/do-a-thing/SKILL.md': skillFile('do-a-thing', {
+      body: 'Load the `stack:house-stack` skill first. Report findings as `path:line`.\n',
+    }),
+  })
+  assert.ok(found.includes('skill/dangling-reference'), 'the missing skill is reported')
+  assert.equal(found.filter((code) => code === 'skill/dangling-reference').length, 1, '`path:line` is a location, not a reference')
+})

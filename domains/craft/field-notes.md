@@ -199,3 +199,35 @@ Plus the two-scales confusion: every domain checklist ships its own `P0 / P1 / P
 its own report format, while the contract mandates a different scale and a different shape.
 Nothing said which won. One report, one scale — the contract's; a checklist's own format block is
 for running it standalone.
+
+## 2026-12-20 — the step that removed a decision pointed at nothing
+
+**What happened.** `frontend:adopt-component-rules` passed its first real run — pre-commit and CI,
+warnings failing the build, the build left red with the violations ordered as work, nothing
+suppressed. It reported that one clause caught a bug it was in the middle of writing: a second
+configuration block holding only the Base UI exemption, which would have switched the data and
+router walls off for the whole design system with the lint run green.
+
+Then it reported the defect that matters. §1 said that where a repository has no linter, "the
+house stack decides — `stack:house-stack` — not the agent's habit". There is no `stack` domain in
+this repository. The agent searched, found only that sentence, and was left making the decision
+anyway — after being told its own judgement was the wrong input.
+
+**Why nothing caught it.** Cross-domain reuse is by skill name on purpose, because a relative path
+breaks once a plugin is served from an install cache. Nothing checked that the name resolved. A
+reference to a skill planned for a later wave looks exactly like a reference to one that exists.
+
+**What came out of it.** `staff validate` now warns on a `domain:skill` reference that resolves to
+nothing, so a dangling name is a build signal rather than a reader's problem. The skill half of the
+pattern must carry a hyphen, which is what distinguishes `craft:rule-to-lint` from `path:line` —
+the first version of the rule reported the second as a dangling reference. And §1 was rewritten to
+decide the question instead of deferring it: count how many criteria each candidate linter can
+express and how many you would have to write by hand, choose on that, and state the count — a
+choice somebody else can overturn only if they can see the reason.
+
+Five smaller defects from the same report, all mine: a fixture per *rule* rather than per
+*obligation*, where several criteria collapse onto one rule id and the harness then passes while
+most of what it holds is broken; fixtures linted by a copy of the configuration rather than the one
+that ships; a flat fixture folder, which proves nothing about a path-scoped rule; no provision for
+a configuration that cannot be run at all; and a ratchet whose count cannot exist before the first
+run, now shipped unseeded and refusing.

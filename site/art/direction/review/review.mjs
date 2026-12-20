@@ -53,7 +53,8 @@ function setScene(scene) {
   stage.dataset.scene = scene;
   $('#catalog-pilot').hidden = scene !== 'library';
   $('#library-foreground').hidden = scene !== 'library';
-  reference.src = `/references/${scene === 'intro' ? 'intro' : 'library'}-approved.png`;
+  $('#index-comparison').hidden = scene !== 'library';
+  reference.src = scene === 'intro' ? '/references/intro-approved.png' : '/references/library-render.png';
   reference.alt = scene === 'intro'
     ? 'Approved intro reference: a wizard overlooks the valley and distant castle.'
     : 'Approved library reference: a grimoire page with lamps overlapping its corners and an owl asleep on its perch.';

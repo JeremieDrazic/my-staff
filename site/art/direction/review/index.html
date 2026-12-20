@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/review/styles.css" />
     <link rel="stylesheet" href="/review/finishes.css" />
     <link rel="stylesheet" href="/review/catalog-pilot.css" />
+    <link rel="stylesheet" href="/review/chapter-layout.css" />
     <script type="module" src="/review/review.mjs"></script>
   </head>
   <body>
@@ -19,7 +20,8 @@
         <button type="button" data-scene="intro" aria-pressed="true">Intro</button>
         <button type="button" data-scene="library" aria-pressed="false">Library</button>
       </nav>
-      <span class="reference-note">Original references, unchanged</span>
+      <div id="index-comparison" class="layout-comparison" role="group" aria-label="Compare catalog layouts" hidden><button type="button" data-index-layout="previous" aria-pressed="false">Before</button><button type="button" data-index-layout="chapters" aria-pressed="true">Chapters</button></div>
+      <span class="reference-note">Same artwork, original resolution</span>
     </header>
 
     <main>
@@ -49,7 +51,7 @@
             </div>
           </div>
         </section>
-        <div id="library-foreground" class="library-foreground" aria-hidden="true" hidden><img class="foreground-left" src="/references/library-approved.png" alt="" /><img class="foreground-right" src="/references/library-approved.png" alt="" /></div>
+        <div id="library-foreground" class="library-foreground" aria-hidden="true" hidden><img class="foreground-left" src="/references/library-render.png" alt="" /><img class="foreground-right" src="/references/library-render.png" alt="" /></div>
         <div class="hotspots" aria-label="Interactive reference areas">
           <button type="button" class="hotspot hotspot-skills" data-open="search-dialog" aria-label="Explore skills"></button>
           <button type="button" class="hotspot hotspot-docs" data-open="contents-dialog" aria-label="Open documentation contents"></button>
