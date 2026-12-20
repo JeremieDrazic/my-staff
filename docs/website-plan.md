@@ -251,6 +251,13 @@ Run the repository's `pnpm check` for integration, alongside website-specific ch
 
 ## Next step
 
+The user clarified that a grimoire structure should remain contemporary and restrained,
+without a kitschy 1990s game interface. A new
+[HTML catalog pilot](../site/art/direction/review/index-design.md) explores an editorial
+index: subject navigation in the margin, task-oriented entries and inline controls.
+It reuses the exact library reference, including source-derived foreground lamp
+masks. This is a new proposal, not approval of a final visual system.
+
 The user accepted the review's interactions but rejected the Marcellus typography
 trial; the previous sans-serif title styling is restored. The overall UI still
 feels too similar to a hosting website. The next design pass should address the

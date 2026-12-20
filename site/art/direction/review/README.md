@@ -4,6 +4,10 @@ A dependency-light design review of the remaining interface states, using the
 exact approved intro and library images. This is a review artifact before Astro
 implementation, not a production application or finished scene renderer.
 
+The latest [restrained grimoire index proposal](index-design.md) opens directly at
+[Library](http://127.0.0.1:4321/?scene=library). It is an HTML catalog on the fixed
+reference, with subject navigation, an inline search and actual source content.
+
 ## Run
 
 From the repository root, with the existing root dependencies installed:
@@ -97,6 +101,11 @@ scroll widths matched. The browser reported no console warnings or errors during
 the final desktop review. These are targeted checks, not a full accessibility audit.
 
 ## Captures
+
+- [Current index proposal, desktop](screenshots/index-editorial-desktop.jpg)
+- [Current index proposal, mobile](screenshots/index-editorial-mobile.jpg)
+
+Earlier interaction and type studies:
 
 - [Refined title, search focus and row hover](screenshots/refined-focus-hover-desktop.jpg)
 - [Refined intro title in the night study](screenshots/refined-title-desktop.jpg)

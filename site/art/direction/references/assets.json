@@ -4,5 +4,8 @@
   },
   "library-approved.png": {
     "sha256": "4614a6f3cc83fe18b0950b7e67e43c176e54be0b8cd2f17c981c6e82a340c391"
+  },
+  "library-render.png": {
+    "sha256": "e3bbfbb55869153a5a7abb33c3ced687ee3ff55d910cd35f013569ca3d83da45"
   }
 }

@@ -11,7 +11,7 @@ for you. This repository is both — a set of roles that do the work, and someth
 while doing it.
 
 <!-- staff:stats -->
-**7** skills · **0** roles · **10** checklists · **1** of 3 domains ready
+**8** skills · **0** roles · **10** checklists · **1** of 3 domains ready
 <!-- /staff:stats -->
 
 ## Install
@@ -52,7 +52,7 @@ lying about what it is.
 
 | Domain | What it covers | Skills | Roles | Status |
 | :- | :- | -: | -: | :- |
-| `craft` | The disciplines a change passes through whoever makes it: how work is delegated, how it is reviewed, how a decision is recorded, and how a review finding becomes a lint rule. | 3 | 0 | `ready` |
+| `craft` | The disciplines a change passes through whoever makes it: how work is delegated, how it is reviewed, how a decision is recorded, and how a review finding becomes a lint rule. | 4 | 0 | `ready` |
 | `frontend` | Reviewing and building React components: the house contract, accessibility past the obvious, responsive and right-to-left behaviour, and the stories that prove a component works. | 3 | 0 | `draft` |
 <!-- /staff:domains -->
 

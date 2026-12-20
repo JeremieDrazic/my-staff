@@ -36,7 +36,8 @@ export function createCatalogPilot({ getSkills, onSelect, hasError }) {
     if (!populated && skills.length) {
       const domains = [...new Set(skills.map(skill => skill.domain))].sort((a, b) => {
         const order = ['craft', 'frontend', 'ai-craft'];
-        return order.indexOf(a) - order.indexOf(b);
+        const rank = value => order.includes(value) ? order.indexOf(value) : order.length;
+        return rank(a) - rank(b) || a.localeCompare(b);
       });
       ['all', ...domains].forEach(value => {
         const button = document.createElement('button');
