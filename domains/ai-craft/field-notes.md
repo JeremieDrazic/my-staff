@@ -153,9 +153,16 @@ sanctions the third state that run was honestly in — the grant written and its
 unverifiable — by requiring both the grant and the same limit stated as an instruction, plus a line
 in the report saying which of the two is being relied on.
 
-**What is still owed.** `staff validate <path>`, so an installed role or skill can be checked where
-it lives. Until that exists, the repository's own law one is weaker outside the repository than
-inside it, and this note is the record of knowing that.
+**What was owed, and is now paid.** `staff validate <path>` reads an installed tree instead of this
+repository's `domains/`, loading each skill as a synthetic domain so every skill-level rule applies
+unchanged, with a declared checklist satisfied by the copy that travelled in its `references/`.
+Domain-level rules are skipped and the run says so. Watched refusing a planted skill on 2026-12-22:
+name against directory, an upload-breaking key, a silent platform feature, a dead link and a
+missing eval, all reported against the skill's own path.
+
+Still prose, and still worth knowing: the shape-and-contract pairing for a **role** installed
+elsewhere. `loadInstalled` reads skills, not `agents/*.md` — a role in a target project's
+`.claude/agents/` is reachable by nothing. That is the next piece of the same debt.
 
 ## 2026-12-20 — "declare, don't strip" was a rule, and should have been a judgement
 

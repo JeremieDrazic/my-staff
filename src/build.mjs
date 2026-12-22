@@ -2,16 +2,11 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, cpSync } fr
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
 import { stringify } from 'yaml'
-import { SPEC_KEYS, allSkills } from './model.mjs'
+import { CLAUDE_CODE_BODY, SPEC_KEYS, allSkills, undocumentedBody } from './model.mjs'
 import { estimateTokens } from './frontmatter.mjs'
 
 /** Project instructions are a text box, not a filesystem. Keep a pack paste-able. */
 const CHATGPT_TOKEN_WARN = 8000
-
-const CLAUDE_CODE_BODY = [
-  { pattern: /!`[^`]+`/, what: 'command injection (!`…`)' },
-  { pattern: /\$\{CLAUDE_(?:PLUGIN_ROOT|PROJECT_DIR)\}/, what: 'a Claude Code path variable' },
-]
 
 function freshDirectory(path) {
   rmSync(path, { recursive: true, force: true })
@@ -35,7 +30,8 @@ export function buildClaudeAi(repo, { outDir = join(repo.root, 'dist', 'claude-a
   for (const { domain, skill } of allSkills(repo)) {
     if (!skill.exists || skill.data === null) continue
     const declared = new Set(skill.data.compatibility ?? [])
-    const blocker = CLAUDE_CODE_BODY.find(({ pattern }) => pattern.test(skill.body))
+    const body = undocumentedBody(skill.body)
+    const blocker = CLAUDE_CODE_BODY.find(({ pattern }) => pattern.test(body))
     if (blocker && !declared.has('claude-code')) {
       refused.push({ skill: skill.name, reason: `body uses ${blocker.what} without declaring claude-code compatibility` })
       continue

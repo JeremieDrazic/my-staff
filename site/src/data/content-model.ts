@@ -16,6 +16,7 @@ export interface Skill {
   name: string;
   title: string;
   description: string;
+  summary: string;
   domain: string;
   status: string;
   keywords: string[];
@@ -36,6 +37,20 @@ const titles: Record<string, string> = {
   'build-react-component': 'Build a React component',
   'review-react-component': 'Review a React component',
   'write-a-skill': 'Write an agent skill',
+};
+
+const summaries: Record<string, string> = {
+  'delegate-a-task': 'Turn a request into a brief an agent can act on.',
+  'builder-contract': 'Define ownership, completion and the report owed with a build.',
+  'reviewer-contract': 'Give every review a clear scope, severity and verdict.',
+  'rule-to-lint': 'Turn a recurring finding into a check that catches it.',
+  'adopt-component-rules': 'Make your component conventions executable.',
+  'build-react-component': 'Build a component with its stories, docs and anatomy.',
+  'review-react-component': 'Review the API, accessibility and behavior of a component.',
+  'write-a-skill': 'Turn a repeatable task into an agent skill.',
+  'port-a-skill': 'Adapt a skill to work across agent platforms.',
+  'review-a-skill': 'Check whether a skill triggers, travels and proves its worth.',
+  'write-an-agent': 'Define a role through its task, tools and responsibilities.',
 };
 
 export const documentDefinitions = [
@@ -62,6 +77,7 @@ export function buildSkills(manifests: Record<string, Domain>, sources: Record<s
       name: metadata.name,
       title: titles[metadata.name] ?? metadata.name.replaceAll('-', ' ').replace(/^./, letter => letter.toUpperCase()),
       description: metadata.description,
+      summary: summaries[metadata.name] ?? metadata.description.split(/\.\s/)[0] + '.',
       domain: domain.name,
       status: domain.status,
       keywords: domain.keywords ?? [],

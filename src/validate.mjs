@@ -2,7 +2,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { join, dirname, resolve } from 'node:path'
 import Ajv from 'ajv'
 import { estimateTokens } from './frontmatter.mjs'
-import { CLAUDE_CODE_KEYS, SPEC_KEYS } from './model.mjs'
+import { CLAUDE_CODE_BODY, CLAUDE_CODE_KEYS, SPEC_KEYS, undocumentedBody } from './model.mjs'
 
 const SKILL_TOKEN_BUDGET = 5000
 const SKILL_TOKEN_WARN = 3500
@@ -14,20 +14,6 @@ const SKILL_TOKEN_WARN = 3500
  */
 const CHECKLIST_TOKEN_BUDGET = 6000
 const CHECKLIST_TOKEN_WARN = 4000
-
-/**
- * A line that names a platform feature in order to warn about it is documenting it,
- * not using it — the same waiver the safety checks already honour, in the same words.
- * A skill whose job is to spot these has to be able to spell them.
- */
-const DOCUMENTED = /\b(?:staff-allow|never-run|example-only)\b/
-
-/** Body features that work in Claude Code and silently do nothing anywhere else. */
-const CLAUDE_CODE_BODY = [
-  { pattern: /!`[^`]+`/, what: 'command injection (!`…`)' },
-  { pattern: /\$\{CLAUDE_PLUGIN_ROOT\}/, what: '${CLAUDE_PLUGIN_ROOT}' },
-  { pattern: /\$\{CLAUDE_PROJECT_DIR\}/, what: '${CLAUDE_PROJECT_DIR}' },
-]
 
 const LINK = /\[[^\]]*\]\((?!https?:|mailto:|#)([^)\s]+)\)/g
 
@@ -65,16 +51,21 @@ export function validateRepo(repo) {
   const add = (level, code, file, message) => findings.push({ level, code, file, message })
 
   if (repo.domains.length === 0) add('warn', 'repo/no-domains', 'domains/', 'No domain yet.')
+  if (repo.installed && repo.domains[0].skills.length === 0) {
+    add('warn', 'installed/nothing-found', '.', 'No SKILL.md found at or one level under this path.')
+  }
 
   const known = new Set(
     repo.domains.flatMap((domain) => domain.skills.map((skill) => `${domain.name}:${skill.name}`))
   )
 
   for (const domain of repo.domains) {
-    validateDomain(domain, schemas, add)
+    if (!repo.installed) validateDomain(domain, schemas, add)
     for (const skill of domain.skills) validateSkill(domain, skill, schemas, add)
-    for (const skill of domain.skills) validateCrossRefs(domain, skill, known, add)
     for (const agent of domain.agents) validateAgent(domain, agent, schemas, add)
+    if (repo.installed) continue
+
+    for (const skill of domain.skills) validateCrossRefs(domain, skill, known, add)
     for (const checklist of domain.checklists) validateChecklist(domain, checklist, add)
 
     // A checklist no skill declares is never loaded, so nothing it says applies.
@@ -136,10 +127,7 @@ function validateSkill(domain, skill, schemas, add) {
   if (extras.length > 0 && !declared.has('claude-code')) {
     add('error', 'skill/undeclared-extras', where, `Uses Claude Code keys (${extras.join(', ')}) that a claude.ai upload refuses. Add "claude-code" to compatibility.`)
   }
-  const undocumented = skill.body
-    .split('\n')
-    .filter((line) => !DOCUMENTED.test(line))
-    .join('\n')
+  const undocumented = undocumentedBody(skill.body)
 
   for (const { pattern, what } of CLAUDE_CODE_BODY) {
     if (pattern.test(undocumented) && !declared.has('claude-code')) {

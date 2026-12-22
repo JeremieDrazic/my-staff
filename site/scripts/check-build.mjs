@@ -31,8 +31,10 @@ for (const skill of catalog) {
 }
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const imageHashes = await Promise.all(output.filter(file => file.endsWith('.png')).map(async file => hash(await readFile(file))));
-for (const reference of ['intro-approved.png', 'library-render.png']) {
-  const expected = hash(await readFile(new URL(`../art/direction/references/${reference}`, import.meta.url)));
-  assert.ok(imageHashes.includes(expected), `Reference image was altered or omitted: ${reference}`);
+const assets = JSON.parse(await readFile(new URL('../src/assets/world/assets.json', import.meta.url), 'utf8'));
+for (const [filename, { sha256 }] of Object.entries(assets)) {
+  const actual = hash(await readFile(new URL(`../src/assets/world/${filename}`, import.meta.url)));
+  assert.equal(actual, sha256, `Production asset changed: ${filename}`);
+  assert.ok(imageHashes.includes(actual), `Production asset omitted from build: ${filename}`);
 }
-console.log(`Verified ${catalog.length} skill pages, original Markdown, ${links} internal links and both unchanged reference images.`);
+console.log(`Verified ${catalog.length} skill pages, original Markdown, ${links} internal links and production assets.`);

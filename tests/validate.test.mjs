@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { join } from 'node:path'
 import { loadRepo } from '../src/model.mjs'
 import { validateRepo } from '../src/validate.mjs'
 import { makeFixture, domainManifest, skillFile, codes } from './helpers.mjs'
@@ -234,4 +235,34 @@ test('a platform feature named behind a waiver is documented, not used', () => {
     }),
   }
   assert.ok(!errors(documented).includes('skill/undeclared-body-feature'))
+})
+
+/**
+ * Law one is only mechanical where the validator can reach, and until now it reached
+ * only this repository's own `domains/`. A skill installed in a target project was
+ * governed by prose.
+ */
+test('a skill installed outside the repository is checked where it lives', async () => {
+  const { loadInstalled } = await import('../src/model.mjs')
+  const root = makeFixture({
+    'installed/good-skill/SKILL.md': skillFile('good-skill'),
+    'installed/good-skill/evals/case.md': '# Eval\n',
+    'installed/broken-skill/SKILL.md': skillFile('something-else', {
+      extra: 'user-invocable: true\n',
+    }),
+  })
+
+  const findings = validateRepo(loadInstalled([join(root, 'installed')]))
+  const codes = codes_(findings.filter((f) => f.level === 'error'))
+  assert.ok(codes.includes('skill/name-mismatch'), 'the misnamed one is caught')
+  assert.ok(codes.includes('skill/undeclared-extras'), 'the upload-breaking key is caught')
+  assert.ok(
+    findings.every((f) => !f.code.startsWith('domain/')),
+    'domain-level rules do not apply to an installed tree',
+  )
+  assert.ok(findings.some((f) => f.file.startsWith('broken-skill/')), 'the path is the skill, not a domain')
+
+  function codes_(list) {
+    return list.map((f) => f.code)
+  }
 })

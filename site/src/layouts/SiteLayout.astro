@@ -1,6 +1,10 @@
 ---
 import World from '../world/World.astro';
 import '../styles/site.css';
+import '@fontsource/source-sans-3/latin-400.css';
+import '@fontsource/source-sans-3/latin-600.css';
+import '@fontsource/alegreya-sans/latin-500.css';
+import '@fontsource/alegreya-sans/latin-700.css';
 interface Props { title?: string; description?: string; scene?: 'intro' | 'library'; active?: string }
 const { title = 'my-staff', description = 'Skills, roles and checklists for working with AI agents. Built by Jérémie Drazic.', scene = 'library', active = '' } = Astro.props;
 const navigation = [{ href: '/skills/', label: 'Skills' }, { href: '/docs/', label: 'Docs' }, { href: '/about/', label: 'About' }];

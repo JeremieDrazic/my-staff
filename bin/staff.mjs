@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { loadRepo, repoRoot, FAMILY_LABELS } from '../src/model.mjs'
+import { loadRepo, loadInstalled, repoRoot, FAMILY_LABELS } from '../src/model.mjs'
 import { validateRepo } from '../src/validate.mjs'
 import { writeManifests, checkManifests } from '../src/manifest.mjs'
 import { writeSync, checkSync } from '../src/sync.mjs'
@@ -19,7 +19,8 @@ const dim = (text) => paint('2', text)
 
 const USAGE = `staff — the toolkit's own tooling
 
-  staff validate            schemas, frontmatter, token budgets, links, evals
+  staff validate [path...]  schemas, frontmatter, token budgets, links, evals
+                            with a path, checks skills installed outside this repository
   staff manifest [--check]  regenerate the marketplace and plugin manifests
   staff sync [--check]      materialise checklist copies inside the skills that declare them
   staff readme [--check]    regenerate the README tables and every domain README
@@ -201,6 +202,17 @@ function main() {
   if (!command || command === 'help' || flags.help) {
     process.stdout.write(USAGE)
     return 0
+  }
+
+  // `staff validate <path>` reads an installed tree instead of this repository,
+  // so a skill can be checked where it actually lives.
+  if (command === 'validate' && rest.length > 0) {
+    const installed = loadInstalled(rest)
+    const count = installed.domains[0].skills.length
+    if (!json && count > 0) {
+      process.stdout.write(`  ${dim(`${count} skill(s) found; domain-level rules do not apply here`)}\n`)
+    }
+    return report(validateRepo(installed), { json, title: 'validate' })
   }
 
   const root = repoRoot()

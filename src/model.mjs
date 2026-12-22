@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs'
-import { join, dirname, relative, sep } from 'node:path'
+import { join, dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseFrontmatter } from './frontmatter.mjs'
 
@@ -126,6 +126,53 @@ function loadDomain(root, name) {
   return domain
 }
 
+/**
+ * Skills installed somewhere other than this repository — `~/.claude/skills/`,
+ * `.agents/skills/`, a target project — have no domain around them. They are loaded
+ * as a synthetic domain so every skill-level rule applies unchanged, with the
+ * checklists it declares read from the copies `staff sync` put in its `references/`.
+ *
+ * Law one is only mechanical where the validator can reach; this is how it reaches.
+ */
+export function loadInstalled(paths) {
+  const roots = paths.flatMap((path) => {
+    const resolved = resolve(path)
+    if (existsSync(join(resolved, 'SKILL.md'))) return [resolved]
+    return directories(resolved)
+      .map((name) => join(resolved, name))
+      .filter((dir) => existsSync(join(dir, 'SKILL.md')))
+  })
+
+  const skills = roots.map((dir) => {
+    const name = dir.split(sep).pop()
+    const file = join(dir, 'SKILL.md')
+    const skill = {
+      name,
+      dir,
+      file,
+      exists: true,
+      evals: markdownFiles(join(dir, 'evals')),
+      references: existsSync(join(dir, 'references')) ? readdirSync(join(dir, 'references')).sort() : [],
+      ...loadMarkdown(dir, file),
+    }
+    skill.relPath = `${name}/SKILL.md`
+    return skill
+  })
+
+  // A declared checklist is satisfied by the copy that travelled with the skill.
+  const checklists = [
+    ...new Set(skills.flatMap((skill) => skill.data?.metadata?.checklists ?? [])),
+  ]
+    .filter((name) => skills.some((skill) => skill.references.includes(`${name}.md`)))
+    .map((name) => ({ name, dir: '', sections: [], index: null }))
+
+  return {
+    root: '',
+    installed: true,
+    domains: [{ name: 'installed', skills, checklists, agents: [], hasFieldNotes: true, hasManifest: false }],
+  }
+}
+
 export function loadRepo(root = repoRoot()) {
   const domains = directories(join(root, 'domains')).map((name) => loadDomain(root, name))
   return { root, domains }
@@ -137,4 +184,30 @@ export function allSkills(repo) {
 
 export function isDirectory(path) {
   return existsSync(path) && statSync(path).isDirectory()
+}
+
+/**
+ * Features that work in Claude Code and silently do nothing anywhere else. One copy:
+ * `staff validate` reports them and `staff build` refuses to ship them, and the two
+ * disagreeing about the same line was how this list stopped being two lists.
+ */
+export const CLAUDE_CODE_BODY = [
+  { pattern: /!`[^`]+`/, what: 'command injection (!`…`)' },
+  { pattern: /\$\{CLAUDE_PLUGIN_ROOT\}/, what: '${CLAUDE_PLUGIN_ROOT}' },
+  { pattern: /\$\{CLAUDE_PROJECT_DIR\}/, what: '${CLAUDE_PROJECT_DIR}' },
+]
+
+/**
+ * A line that names a platform feature in order to warn about it is documenting it,
+ * not using it — the same waiver the safety checks honour, in the same words. A skill
+ * whose job is to spot these has to be able to spell them.
+ */
+const DOCUMENTED = /\b(?:staff-allow|never-run|example-only)\b/
+
+/** The body with every documented line removed, which is what a feature check reads. */
+export function undocumentedBody(body) {
+  return body
+    .split('\n')
+    .filter((line) => !DOCUMENTED.test(line))
+    .join('\n')
 }

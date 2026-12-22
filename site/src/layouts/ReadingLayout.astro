@@ -5,8 +5,8 @@ const { title, lead, section = 'Library', active = 'Docs', source } = Astro.prop
 ---
 <SiteLayout title={title} active={active}>
   <section class="reading-page" aria-labelledby="page-title">
-    <div class="page-meta"><a href={active === 'Skills' ? '/skills/' : '/docs/'}>{section}</a>{source && <a href={source} target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>}</div>
-    <div class="page-rule" aria-hidden="true"><span>✳</span></div>
+    <div class="page-meta"><a href={active === 'Skills' ? '/skills/' : '/docs/'}>Library <span aria-hidden="true">/</span> {section === 'Library' ? active : section}</a>{source && <a href={source} target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>}</div>
+    <div class="page-rule" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4 4l16 16M4 20 20 4"/><path d="m12 6 6 6-6 6-6-6Z"/></svg></div>
     <header class="page-heading"><h1 id="page-title">{title}</h1>{lead && <p>{lead}</p>}</header>
     <div class="page-body"><slot/></div>
   </section>

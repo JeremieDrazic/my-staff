@@ -1,9 +1,32 @@
 ---
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import { skills } from '../../data/repository';
+
+const domainLabels: Record<string, string> = { craft: 'Craft', frontend: 'Frontend', 'ai-craft': 'AI craft' };
+const domains = [...new Set(skills.map(skill => skill.domain))].sort();
 ---
-<ReadingLayout title="Skills" lead="Choose a task. Find the method that fits." section="Skills" active="Skills">
-  <div class="list-search"><label for="skill-search">Search skills</label><input id="skill-search" type="search" placeholder="Name, task or domain" autocomplete="off" data-skill-search/><p class="result-count" data-result-count role="status">{skills.length} skills</p></div>
-  <ul class="entry-list" data-skills-list>{skills.map(skill => <li data-search={`${skill.name} ${skill.title} ${skill.description} ${skill.domain} ${skill.keywords.join(' ')}`.toLowerCase()}><a href={skill.url}><strong>{skill.title}</strong><span>{skill.description.split(/\.\s/)[0]}.</span><small>{skill.domain} / {skill.name} <span class="entry-status">{skill.status}</span></small></a></li>)}</ul>
+
+<ReadingLayout title="Find your next skill." lead="A practical method for the task ahead." section="Skills" active="Skills">
+  <div class="list-search">
+    <label class="visually-hidden" for="skill-search">Search skills</label>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+    <input id="skill-search" type="search" placeholder="Search by task, skill or keyword" autocomplete="off" data-skill-search/>
+    <kbd aria-hidden="true">/</kbd>
+  </div>
+  <div class="catalog-navigation">
+    <div class="domain-navigation" role="group" aria-label="Filter by domain">
+      <button type="button" data-domain="" aria-pressed="true">All skills</button>
+      {domains.map(domain => <button type="button" data-domain={domain} aria-pressed="false">{domainLabels[domain] ?? domain}</button>)}
+    </div>
+    <p class="result-count" data-result-count role="status">{skills.length} skills</p>
+  </div>
+  <ul class="skill-list" data-skills-list>
+    {skills.map(skill => <li data-domain={skill.domain} data-search={`${skill.name} ${skill.title} ${skill.summary} ${skill.domain}`.toLowerCase()}>
+      <a href={skill.url}>
+        <div class="skill-entry-copy"><strong>{skill.title}</strong><span>{skill.summary}</span></div>
+        <div class="skill-entry-meta"><span>{domainLabels[skill.domain] ?? skill.domain}</span><small>{skill.status}</small></div>
+      </a>
+    </li>)}
+  </ul>
   <p class="empty-state" data-search-empty hidden>No skills match this search. Try another task or domain.</p>
 </ReadingLayout>

@@ -107,6 +107,7 @@ checklist copies honest, and build for the two platforms that cannot install fro
 ```bash
 pnpm staff list        # what is here
 pnpm staff validate    # schemas, frontmatter, token budgets, links, evals
+pnpm staff validate ~/.claude/skills   # the same rules, on skills installed anywhere else
 pnpm staff doctor      # all of the above, plus privacy, safety and missing dependencies
 pnpm staff new skill review-a-dockerfile --domain delivery
 ```

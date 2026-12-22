@@ -1,0 +1,43 @@
+---
+import landscape from '../assets/world/landscape-day.png';
+---
+
+<div class="world world-intro" aria-hidden="true">
+  <svg class="world-definitions" width="0" height="0" focusable="false">
+    <defs>
+      <linearGradient id="day-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9bcaf2" />
+        <stop offset="1" stop-color="#d5eafa" />
+      </linearGradient>
+      <linearGradient id="distance-fade" x1="0" y1="620" x2="0" y2="780" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="black" />
+        <stop offset="1" stop-color="white" />
+      </linearGradient>
+      <mask id="portrait-distance" style="mask-type:luminance">
+        <rect width="941" height="1672" fill="url(#distance-fade)" />
+      </mask>
+      <linearGradient id="foreground-fade" x1="0" y1="1060" x2="0" y2="1230" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="black" />
+        <stop offset="1" stop-color="white" />
+      </linearGradient>
+      <mask id="portrait-foreground" style="mask-type:luminance">
+        <rect width="941" height="1672" fill="url(#foreground-fade)" />
+      </mask>
+      <g id="intro-art">
+        <image href={landscape.src} width={landscape.width} height={landscape.height} />
+      </g>
+    </defs>
+  </svg>
+  <svg class="world-layer intro-landscape" viewBox={`0 0 ${landscape.width} ${landscape.height}`} preserveAspectRatio="xMidYMid slice" focusable="false">
+    <use href="#intro-art" />
+  </svg>
+  <svg class="world-layer intro-portrait" viewBox="0 0 941 1672" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <rect width="941" height="1672" fill="url(#day-sky)" />
+    <g mask="url(#portrait-distance)">
+      <use href="#intro-art" transform="translate(-680 620)" />
+    </g>
+    <g mask="url(#portrait-foreground)">
+      <use href="#intro-art" transform="translate(-100 731)" />
+    </g>
+  </svg>
+</div>

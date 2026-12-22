@@ -1,0 +1,22 @@
+---
+import library from '../assets/world/library.png';
+
+const viewBox = `0 0 ${library.width} ${library.height}`;
+---
+
+<div class="world world-library" aria-hidden="true">
+  <svg class="world-definitions" width="0" height="0" focusable="false">
+    <defs>
+      <clipPath id="library-lamps">
+        <polygon points="365,120 418,120 418,186 401,200 396,218 383,218 380,200 365,186" />
+        <polygon points="1362,120 1420,120 1420,189 1402,202 1398,218 1386,218 1382,202 1362,189" />
+      </clipPath>
+    </defs>
+  </svg>
+  <svg class="world-layer" viewBox={viewBox} preserveAspectRatio="xMidYMid slice" focusable="false">
+    <image href={library.src} width={library.width} height={library.height} />
+  </svg>
+</div>
+<svg class="world-lamps" viewBox={viewBox} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <image href={library.src} width={library.width} height={library.height} clip-path="url(#library-lamps)" />
+</svg>
