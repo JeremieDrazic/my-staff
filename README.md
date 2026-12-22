@@ -11,7 +11,7 @@ for you. This repository is both — a set of roles that do the work, and someth
 while doing it.
 
 <!-- staff:stats -->
-**13** skills · **0** roles · **10** checklists · **3** of 4 domains ready
+**14** skills · **0** roles · **10** checklists · **3** of 4 domains ready
 <!-- /staff:stats -->
 
 ## Install
@@ -59,7 +59,7 @@ lying about what it is.
 
 | Domain | What it covers | Skills | Roles | Status |
 | :- | :- | -: | -: | :- |
-| `commander` | Building and auditing a Commander deck: what a script can decide about legality, and what only judgement can decide about whether the deck does anything. | 2 | 0 | `draft` |
+| `commander` | Building and auditing a Commander deck: what a script can decide about legality, and what only judgement can decide about whether the deck does anything. | 3 | 0 | `draft` |
 <!-- /staff:domains -->
 
 ## Roles
