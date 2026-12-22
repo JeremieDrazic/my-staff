@@ -1,0 +1,22 @@
+{
+  "name": "commander",
+  "version": "0.1.0",
+  "description": "Building and auditing a Commander deck: what a script can decide about legality, and what only judgement can decide about whether the deck does anything.",
+  "author": {
+    "name": "Jérémie Drazic",
+    "url": "https://github.com/jeremiedrazic"
+  },
+  "homepage": "https://github.com/jeremiedrazic/my-staff/tree/main/domains/commander",
+  "license": "Apache-2.0",
+  "keywords": [
+    "magic the gathering",
+    "commander",
+    "edh",
+    "deckbuilding",
+    "colour identity",
+    "mana curve",
+    "banlist",
+    "scryfall",
+    "singleton"
+  ]
+}

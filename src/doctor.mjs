@@ -54,6 +54,9 @@ export function checkDependencies(repo) {
   for (const domain of repo.domains) {
     for (const dependency of domain.manifest?.requires ?? []) {
       if (installed.has(dependency.name.toLowerCase())) continue
+      // A hosted service has nothing to install, so "not installed here" is noise.
+      // A check that cries wolf is a check people stop reading.
+      if (/^none\b/i.test(dependency.install ?? '')) continue
       findings.push({
         level: 'info',
         code: 'deps/not-installed',

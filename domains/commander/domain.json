@@ -1,0 +1,32 @@
+{
+  "$schema": "../../shared/schemas/domain.schema.json",
+  "name": "commander",
+  "family": "life",
+  "summary": "Building and auditing a Commander deck: what a script can decide about legality, and what only judgement can decide about whether the deck does anything.",
+  "status": "draft",
+  "version": "0.1.0",
+  "keywords": [
+    "magic the gathering",
+    "commander",
+    "edh",
+    "deckbuilding",
+    "colour identity",
+    "mana curve",
+    "banlist",
+    "scryfall",
+    "singleton"
+  ],
+  "requires": [
+    {
+      "name": "scryfall",
+      "source": "https://scryfall.com/docs/api",
+      "install": "none \u2014 a public HTTP API",
+      "covers": [
+        "card legality",
+        "colour identity",
+        "mana value",
+        "oracle text"
+      ]
+    }
+  ]
+}

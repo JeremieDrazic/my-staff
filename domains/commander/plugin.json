@@ -1,0 +1,5 @@
+{
+  "name": "commander",
+  "version": "0.1.0",
+  "description": "Building and auditing a Commander deck: what a script can decide about legality, and what only judgement can decide about whether the deck does anything."
+}

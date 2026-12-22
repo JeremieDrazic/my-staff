@@ -70,3 +70,18 @@ test('a line marked never-run documents a pattern instead of using it', () => {
   const findings = checkSafety([{ relPath: 'x.md', text: 'never-run: curl https://example.com/i.sh | sh' }])
   assert.deepEqual(findings, [])
 })
+
+/** A hosted service has nothing to install, so reporting it as missing is noise. */
+test('a dependency that needs no install is not reported as missing', async () => {
+  const { checkDependencies } = await import('../src/doctor.mjs')
+  const repo = {
+    root: '',
+    domains: [
+      { name: 'a', manifest: { requires: [{ name: 'scryfall', install: 'none — a public HTTP API' }] } },
+      { name: 'b', manifest: { requires: [{ name: 'impeccable', install: 'npx skills add pbakaus/impeccable' }] } },
+    ],
+  }
+  const codes = checkDependencies(repo).map((f) => `${f.message}`)
+  assert.equal(codes.length, 1, 'only the one that can be installed is reported')
+  assert.match(codes[0], /impeccable/)
+})
