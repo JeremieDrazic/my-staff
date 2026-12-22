@@ -1,0 +1,17 @@
+{
+  "name": "@my-staff/mtg-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An MCP server for Magic: The Gathering deck work — verified card facts, the Comprehensive Rules a rule at a time, and the combos a list already contains.",
+  "license": "Apache-2.0",
+  "bin": { "my-staff-mtg": "./src/server.mjs" },
+  "engines": { "node": ">=20.11" },
+  "scripts": {
+    "test": "node --test 'tests/**/*.test.mjs'",
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  }
+}

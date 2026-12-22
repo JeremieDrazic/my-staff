@@ -28,3 +28,34 @@ source, never copy licensed content.**
 When a skill is shaped by an outside source, add a row and name the licence. When a rule comes
 from an incident, it goes in the domain's `field-notes.md` instead — this file is for other
 people's work.
+
+## Magic: The Gathering
+
+The `commander` domain and `mcp/servers/mtg` read from three publishers and store nothing from
+any of them.
+
+| Source | What it gives | Licence / terms |
+| :- | :- | :- |
+| [Scryfall](https://scryfall.com/docs/api) | card facts, colour identity, Commander legality, Gatherer rulings | a free public API; asks for a descriptive `User-Agent` and ~100 ms between requests, both of which the server does |
+| [Comprehensive Rules](https://magic.wizards.com/en/rules) | the numbered rules and the glossary | published by Wizards of the Coast; fetched and quoted with its edition date, never copied into this repository |
+| [Commander Spellbook](https://commanderspellbook.com) | the combos a list contains or is one card from | a community database; queried live, with every combo linked back to its own page |
+
+Card names, card text and the rules are the property of Wizards of the Coast. Nothing here is
+produced by or endorsed by Wizards of the Coast or by Scryfall.
+
+### Prior art we did not copy
+
+Several community MCP servers cover Scryfall, and they got there first. We read what they expose
+before choosing what ours would:
+
+- [`cryppadotta/scryfall-mcp`](https://github.com/cryppadotta/scryfall-mcp) — MIT, Node; search,
+  rulings and prices, over stdio or SSE.
+- `bmurdock/scryfall-mcp` — prices, random cards, set search, a bulk-card resource and an
+  `analyze_card` prompt.
+- `kaminaduck/scryfall-mcp` — Python; search and card details as tools and as resources.
+- `gregario/mtg-oracle` — the closest to ours in ambition: rules lookup, combo data and deck
+  analysis in one server.
+
+What ours does that theirs does not is narrower than "a complete toolkit": a **deck-level** verdict
+with the governing rule cited, and a lookup that reconciles what it was asked for against what it
+returned. The card-search half is frankly redundant with theirs, and ADR 0009 says so.

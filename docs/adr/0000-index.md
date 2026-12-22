@@ -11,3 +11,4 @@ was reversed keeps its file and gains a note; deleting it would delete the reaso
 - [0006](0006-delegate-to-external-tools.md) — delegate to external tools, never vendor them
 - [0007](0007-three-agent-shapes-enforced-by-tools.md) — three agent shapes, enforced by the tools list
 - [0008](0008-a-checklist-is-triaged-by-who-enforces-it.md) — a checklist is triaged by who enforces it
+- [0009](0009-an-mcp-server-cites-its-sources-and-stores-none-of-them.md) — an MCP server cites its sources and stores none of them
