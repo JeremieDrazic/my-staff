@@ -24,15 +24,36 @@ Three measurements, all in `domains/commander/field-notes.md`:
 
 ## Tools
 
-| Tool | The question it answers |
+Thirteen, and the rule is **one tool per question, never two doors to one room**. The failure a
+small tool list guards against is redundancy, not breadth.
+
+**About a card**
+
+| Tool | The question |
 | :- | :- |
-| `resolve_cards` | What are these cards, really — identity, mana value, legality — and did the lookup return all of them? |
-| `check_deck` | Is this list legal: 100 cards, singleton, inside the commander's identity, nothing banned? Each finding cites its rule. |
+| `resolve_cards` | What are these cards really — identity, mana value, legality — and did the lookup return all of them? |
+| `card_rulings` | What do the official rulings say this card does? |
+| `played_most` | What do people actually play, in this identity, in this slot? |
+
+**About the rules**
+
+| Tool | The question |
+| :- | :- |
 | `get_rule` | What does rule 903.4 actually say, in which edition? |
 | `search_rules` | Which rule governs this situation? |
-| `glossary` | What does the rules glossary mean by this term? |
-| `card_rulings` | What do the official rulings say this card does? |
-| `find_combos` | What combos does this list already contain, and what is it one card away from? |
+| `glossary` | What does the glossary mean by this term? |
+| `refresh_rules` | Has a new edition come out since I last looked? |
+
+**About a deck**
+
+| Tool | The question |
+| :- | :- |
+| `check_deck` | Is this list legal — 100 cards, singleton, inside the identity, nothing banned? Each finding cites its rule. |
+| `deck_profile` | What is this made of — ramp, draw, interaction, curve, colour sources? |
+| `manabase_odds` | What are the odds of two green sources by turn three? |
+| `deck_prices` | What does this cost, and what are the dearest cards in it? |
+| `find_combos` | What combos does it contain, and what is it one card from? |
+| `estimate_bracket` | Roughly where does this sit, and which cards are Game Changers? |
 
 ## Running it
 
@@ -50,9 +71,16 @@ In Claude Code, as a project server:
 
 ## What it deliberately does not do
 
-Prices, random cards, set browsing and image fetching — all well covered by the community servers
-listed in `docs/credits.md`, and none of them a deckbuilding question. A server with thirty tools
-is a server where the agent picks the wrong one.
+Random cards, set browsing and image fetching — well covered by the community servers listed in
+`docs/credits.md`, and none of them a deckbuilding question.
+
+It also does not read EDHREC. Their per-commander JSON is reachable and undocumented, which means
+it breaks without notice and puts every user of this server on infrastructure nobody offered.
+Scryfall's `order=edhrec` is the same ranking from a sanctioned endpoint, and it is what
+`played_most` uses.
+
+And it does not hold a collection. A list of cards somebody owns is personal data; `played_most`
+and `check_deck` take cards as arguments and this repository stores none of them.
 
 ## Verified, and when
 
@@ -62,4 +90,7 @@ is a server where the agent picks the wrong one.
 | Scryfall `/cards/collection` reconciliation, including a deliberate miss | **verified** 2026-12-22 |
 | Comprehensive Rules fetch, edition `20261106`, rule and glossary lookup | **verified** 2026-12-22 |
 | Commander Spellbook `find-my-combos` | **verified** 2026-12-22 |
+| Commander Spellbook `estimate-bracket` | **verified** 2026-12-22 — returned bracket `B`, 2 banned, 3 Game Changers on the fixture deck |
+| Scryfall prices, totalled and dated | **verified** 2026-12-22 — the fixture deck at €559.84 |
+| Hypergeometric probability | **verified** 2026-12-22 against exact integer arithmetic, to four decimal places |
 | Installed into a client's MCP configuration | **not verified** |

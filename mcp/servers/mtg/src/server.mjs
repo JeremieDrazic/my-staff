@@ -28,6 +28,8 @@ import { resolveCards, cardRulings, rulesDocument } from './sources.mjs'
 import { getRule, getGlossaryEntry, searchRules } from './rules.mjs'
 import { checkDeck } from './deck.mjs'
 import { findCombos } from './combos.mjs'
+import { deckProfile, manabaseOdds } from './analysis.mjs'
+import { deckPrices, playedMost, estimateBracket } from './market.mjs'
 
 const server = new McpServer({ name: 'my-staff-mtg', version: '0.1.0' })
 
@@ -128,6 +130,111 @@ server.registerTool(
     },
   },
   async ({ decklist, commanders, limit }) => asJson(await findCombos(decklist, commanders, limit ? { limit } : {})),
+)
+
+server.registerTool(
+  'deck_profile',
+  {
+    title: 'What a decklist is made of',
+    description:
+      'Count a list by category — ramp, draw, interaction, protection, recursion, tutors — with its mana curve, its ' +
+      'average mana value, its land count and how many sources it has of each colour. Categories are read off oracle ' +
+      'text with coarse patterns and the answer says so: a count is a question, not a verdict.',
+    inputSchema: {
+      decklist: z.string().describe('Raw decklist text, one card per line'),
+      commanders: z.array(z.string()).max(2).optional().describe('The commander, or both of a partner pair'),
+    },
+  },
+  async ({ decklist, commanders }) => asJson(await deckProfile(decklist, commanders ?? [])),
+)
+
+server.registerTool(
+  'manabase_odds',
+  {
+    title: 'The odds of drawing the sources you need, by the turn you need them',
+    description:
+      'Exact hypergeometric probability: the chance of seeing at least N of your sources by a given turn. This is the ' +
+      'one question in deckbuilding that intuition answers confidently and wrongly — "about 20 green sources feels ' +
+      'right" is not a number. Assumes no mulligans and no card selection, so it is a floor.',
+    inputSchema: {
+      sources: z.number().int().min(0).describe('How many cards produce what you need'),
+      byTurn: z.number().int().min(1).max(20).optional().describe('Which turn you want it by (default 3)'),
+      wanted: z.number().int().min(1).optional().describe('How many you need (default 2)'),
+      deckSize: z.number().int().min(1).optional().describe('Cards in the deck, excluding the commander (default 99)'),
+      onThePlay: z.boolean().optional().describe('On the play you draw one card fewer (default true)'),
+    },
+  },
+  async (args) => asJson(manabaseOdds(args)),
+)
+
+server.registerTool(
+  'deck_prices',
+  {
+    title: 'What a decklist costs',
+    description:
+      'Total a list at current market prices, with the dearest cards called out and the date the prices were read. ' +
+      'Ask this before recommending anything: a list of purchases nobody can make is not advice.',
+    inputSchema: {
+      decklist: z.string().describe('Raw decklist text, one card per line'),
+      currency: z.enum(['eur', 'usd']).optional().describe('Default eur'),
+    },
+  },
+  async ({ decklist, currency }) => asJson(await deckPrices(decklist, currency ? { currency } : {})),
+)
+
+server.registerTool(
+  'played_most',
+  {
+    title: 'What people actually play, filtered',
+    description:
+      "Search cards ranked by Scryfall's own play-rate ordering, scoped to a colour identity and to any Scryfall query " +
+      '— `o:/draw a card/`, `t:land`, `mv<=2`. For "what goes in this slot" and "what am I missing". A ranking is not ' +
+      'a recommendation; the tail of the list is where a deck stops looking like everybody else\'s.',
+    inputSchema: {
+      identity: z.string().optional().describe("Colour identity to stay within, e.g. 'gu'"),
+      query: z.string().optional().describe('Any additional Scryfall query syntax'),
+      limit: z.number().int().min(1).max(100).optional().describe('Default 25'),
+    },
+  },
+  async (args) => asJson(await playedMost(args)),
+)
+
+server.registerTool(
+  'estimate_bracket',
+  {
+    title: 'Roughly where a deck sits on the power scale',
+    description:
+      "Ask Commander Spellbook's estimator which bracket a list reads as, and which of its cards are banned, Game " +
+      'Changers, mass land denial or extra turns. Delegated on purpose: the Game Changers list is an official beta ' +
+      'revised as recently as December 2026, and a copy of it here would be wrong within a season.',
+    inputSchema: {
+      decklist: z.string().describe('Raw decklist text, one card per line'),
+      commanders: z.array(z.string()).min(1).max(2).describe('The commander, or both of a partner pair'),
+    },
+  },
+  async ({ decklist, commanders }) => asJson(await estimateBracket(decklist, commanders)),
+)
+
+server.registerTool(
+  'refresh_rules',
+  {
+    title: 'Re-fetch the Comprehensive Rules',
+    description:
+      'Discard the cached rules document and fetch the current edition. Card data and prices are never cached, so this ' +
+      'is the only thing that can go stale. Returns the edition before and after, so you can see whether anything moved.',
+    inputSchema: {},
+  },
+  async () => {
+    const before = await rulesDocument().catch(() => null)
+    const after = await rulesDocument({ refresh: true })
+    return asJson({
+      previousEdition: before?.published ?? null,
+      currentEdition: after.published,
+      changed: before?.published !== after.published,
+      source: after.url,
+      fetched: after.fetched,
+    })
+  },
 )
 
 server.registerResource(

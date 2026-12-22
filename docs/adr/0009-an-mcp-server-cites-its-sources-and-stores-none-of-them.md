@@ -36,11 +36,16 @@ nothing.**
 - **Every lookup reconciles.** A batch answer states what was asked, what came back, and what did
   not. A lookup that silently returns fewer items than it was given is worse than no lookup,
   because it reads as complete.
-- **Tools are shaped like questions, not like endpoints.** Seven, each answering something
-  somebody actually asks. Prices, random cards, set browsing and image fetching are deliberately
-  absent: they are well served by the community servers credited in `docs/credits.md`, and none is
-  a deckbuilding question. A server with thirty tools is one where the agent picks the wrong one —
-  the tools list is the contract, exactly as it is for a role.
+- **Tools are shaped like questions, and no two answer the same one.** That is the rule; the
+  count is whatever the subject needs, and it reached thirteen the day prices, play rates,
+  category counts, probability and brackets were added. The failure this guards against is
+  *redundancy* — `search_cards` beside `get_card` beside `autocomplete`, three doors to one room,
+  where an agent picks a different one each run. Thirteen distinct questions is not that. Random
+  cards, set browsing and image fetching stay out: well served by the community servers credited
+  in `docs/credits.md`, and none of them a deckbuilding question.
+
+  This paragraph said "seven" and called it principled, on the day there were seven. The number
+  was never the principle.
 - **The official SDK, and an ADR for it.** `@modelcontextprotocol/sdk` is a dependency that shapes
   the product, so it gets this paragraph. Hand-rolling JSON-RPC over stdio is about 150 lines and
   no dependency, and it is the wrong trade: a subtle mistake in protocol negotiation means the

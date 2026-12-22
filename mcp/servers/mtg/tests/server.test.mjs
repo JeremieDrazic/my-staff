@@ -51,3 +51,35 @@ test('the rules edition is read from the filename, not from the encoded space be
   assert.equal(published, '20261106')
   assert.notEqual(published, '20202611', 'the bug this test exists for')
 })
+
+/**
+ * The probability tool exists because intuition answers this question confidently and
+ * wrongly. Its own arithmetic is therefore checked against closed-form values, not against
+ * a table somebody half-remembers.
+ */
+test('hypergeometric probability matches its own boundaries', async () => {
+  const { atLeast } = await import('../src/analysis.mjs')
+  assert.equal(atLeast({ deck: 99, successes: 99, drawn: 7, wanted: 1 }), 1, 'all successes')
+  assert.equal(atLeast({ deck: 99, successes: 0, drawn: 7, wanted: 1 }), 0, 'no successes')
+  assert.equal(atLeast({ deck: 99, successes: 1, drawn: 99, wanted: 1 }), 1, 'drawing the whole deck')
+  // Verified against exact integer arithmetic (math.comb) on 2026-12-22.
+  assert.equal(atLeast({ deck: 99, successes: 22, drawn: 9, wanted: 2 }), 0.6394)
+  assert.equal(atLeast({ deck: 99, successes: 38, drawn: 7, wanted: 3 }), 0.548)
+})
+
+test('the probability tool refuses impossible questions rather than answering them', async () => {
+  const { atLeast } = await import('../src/analysis.mjs')
+  assert.throws(() => atLeast({ deck: 99, successes: 200, drawn: 7, wanted: 1 }), /successes cannot exceed deck/)
+  assert.throws(() => atLeast({ deck: 99, successes: 10, drawn: 200, wanted: 1 }), /drawn cannot exceed deck/)
+  assert.throws(() => atLeast({ deck: 99, successes: 1.5, drawn: 7, wanted: 1 }), /non-negative integer/)
+})
+
+/** On the play you draw one card fewer, and that is a real difference at turn three. */
+test('being on the play is worth one card and the answer says which', async () => {
+  const { manabaseOdds } = await import('../src/analysis.mjs')
+  const play = manabaseOdds({ sources: 22, byTurn: 3, wanted: 2, onThePlay: true })
+  const draw = manabaseOdds({ sources: 22, byTurn: 3, wanted: 2, onThePlay: false })
+  assert.equal(play.cardsSeen, 9)
+  assert.equal(draw.cardsSeen, 10)
+  assert.ok(draw.probability > play.probability)
+})
