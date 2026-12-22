@@ -17,6 +17,7 @@ claude plugin marketplace add jeremiedrazic/my-staff && claude plugin install co
 
 | Skill | When to use it |
 | :- | :- |
+| [`build-a-commander-deck`](skills/build-a-commander-deck/SKILL.md) | Build a Commander deck around a commander — the hundred cards, and the decisions that have to be somebody else's before the first one is written. Use when somebody asks for a deck, for a rebuild around a new commander, or for a card to replace one that is coming out. Not for judging a list that already exists, which is review-a-commander-deck; not for a 60-card format, where almost none of this transfers. |
 | [`review-a-commander-deck`](skills/review-a-commander-deck/SKILL.md) | Review a Commander decklist — what a script can decide about legality, and what only judgement can decide about whether the deck does anything. Use when somebody sends a list and asks what you think, before a deck is sleeved for a game night, or when a deck wins the early turns and loses the game. Not for building one from a commander upward, which is build-a-commander-deck; not for a 60-card format, where almost none of this transfers. |
 
 ## External tools this domain delegates to
